@@ -31,7 +31,7 @@ public class DestinationController {
 
         }
 
-
+//logic when submitting the form for preferences
     @PostMapping("/holidayPicker")
     public ModelAndView findHoliday(
             @RequestParam String budget,
@@ -48,16 +48,17 @@ public class DestinationController {
                 destinationRepository.findAll();
 
         List<Recommendation> recommendations = new ArrayList<>();
+        List<String> reasonsForMatches = new ArrayList<>();
+        List<String> negatives = new ArrayList<>();
 
         for (Destination destination : destinations) {
 
-            // Filter by weather
+            // Only suggesting holidays with appropriate weather
             if (!weather.equals("Any")
                     && !weather.equals(destination.getWeather())) {
                 continue;
             }
-
-            // Activity score out of 60
+            // Activity score out of 60, abs makes it a whole number
             int difference =
                     Math.abs(destination.getBeach() - beach)
                             + Math.abs(destination.getCity() - city)
@@ -114,10 +115,86 @@ public class DestinationController {
                 .limit(3)
                 .toList();
 
+        // getting the top destination
+        List<Recommendation> topDestination = recommendations.stream()
+                .limit(1)
+                .toList();
+
+
+
+       String destinationWeather = topDestination.getFirst().getDestination().getWeather();
+       String destinationName = topDestination.getFirst().getDestination().getName();
+
+
+// adding reasons for weather
+        if ("Hot".equals(destinationWeather)) {
+            reasonsForMatches.add(
+                    "%s is a hot destination".formatted(destinationName)
+            );
+        }
+        if ("Cold".equals(destinationWeather)) {
+            reasonsForMatches.add(
+                    "%s is a cold destination".formatted(destinationName)
+            );
+        }
+        int userBudget = getBudgetCategory(budget);
+
+        int destinationBudget =
+                getDestinationBudget(topDestination.getFirst().getDestination().getEstimatedCost());
+
+//adding reasons for budget
+        if (destinationBudget <= userBudget) {
+            reasonsForMatches.add("%s fits within your budget.".formatted(destinationName));
+        } else if (destinationBudget == userBudget + 1) {
+            negatives.add("%s is slightly above your budget.".formatted(destinationName));
+        }
+
+        int extraHours = Math.max(
+                0, topDestination.getFirst().getDestination().getTravelHours() - travelHours
+        );
+
+        if (extraHours == 0) {
+            reasonsForMatches.add(
+                    "%s fits within your travel time".formatted(destinationName)
+            );
+        }
+            else  {
+                negatives.add(
+                        "The travel time for %s is %s hours above your travel time".formatted(destinationName, extraHours)
+                );
+
+            }
+
+        Destination destination = topDestination.getFirst().getDestination();
+
+        checkPreference("beaches", destination.getBeach(), beach,
+                destinationName, reasonsForMatches, negatives);
+
+        checkPreference("city life", destination.getCity(), city,
+                destinationName, reasonsForMatches, negatives);
+
+        checkPreference("outdoor activities", destination.getOutdoors(), outdoors,
+                destinationName, reasonsForMatches, negatives);
+
+        checkPreference("culture", destination.getCulture(), culture,
+                destinationName, reasonsForMatches, negatives);
+
+        checkPreference("wellness", destination.getWellness(), wellness,
+                destinationName, reasonsForMatches, negatives);
+
+
+
+
         ModelAndView modelAndView =
                 new ModelAndView("holidayResults");
 
         modelAndView.addObject("recommendations", topThree);
+        modelAndView.addObject("topDestination", topDestination);
+        modelAndView.addObject("reasonsForMatches", reasonsForMatches);
+        modelAndView.addObject("negatives", negatives);
+
+
+
 
         return modelAndView;
     }
@@ -141,6 +218,36 @@ public class DestinationController {
             return 3;
         } else {
             return 4;
+        }
+    }
+    private void checkPreference(
+            String activity,
+            int destinationRating,
+            int userRating,
+            String destinationName,
+            List<String> reasonsForMatches,
+            List<String> negatives) {
+
+        if (userRating >= 4 && destinationRating >= 4) {
+
+            reasonsForMatches.add(
+                    "%s is a great destination for %s."
+                            .formatted(destinationName, activity)
+            );
+
+        } else if (userRating >= 4 && destinationRating <= 2) {
+
+            negatives.add(
+                    "%s may not be the best destination for %s."
+                            .formatted(destinationName, activity)
+            );
+
+        } else if (userRating <= 2 && destinationRating >= 4) {
+
+            negatives.add(
+                    "%s is known for %s, which isn't one of your preferred activities."
+                            .formatted(destinationName, activity)
+            );
         }
     }
 }
