@@ -1,4 +1,4 @@
-package com.makers.spintheglobe.controllers;
+package com.makers.spintheglobe.controller;
 
 import com.makers.spintheglobe.model.HolidayPreferences;
 import com.makers.spintheglobe.model.Recommendation;
