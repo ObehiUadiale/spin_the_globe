@@ -10,5 +10,4 @@ public class LandingPageController {
     public String index() {
         return "index";
     }
-
 }
