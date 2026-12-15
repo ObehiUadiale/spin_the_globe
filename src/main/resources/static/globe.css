@@ -31,3 +31,52 @@
         width: 300px;
     }
 }
+
+
+/*WE HAVE ADDDED THIS TO THE GLOBE, SAM CHECK*/
+/* Match the vintage travel theme */
+
+.stg-globe {
+    isolation: isolate;
+}
+
+.stg-globe-canvas {
+    filter: drop-shadow(0 12px 15px rgba(32, 54, 84, 0.15));
+}
+
+.stg-globe-label {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #203654;
+    background: #fffbf0;
+    border: 2px dashed #bcad92;
+    border-radius: 5px;
+    padding: 12px 20px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+/* Keep the globe alongside the form */
+
+@media (min-width: 1051px) {
+    .page:has(.month-picker) .stg-globe {
+        position: sticky;
+        top: 45px;
+        right: auto;
+        transform: none;
+        width: 100%;
+        margin: 0;
+        align-self: start;
+    }
+
+    .page:has(.month-picker) .stg-globe-canvas {
+        width: min(340px, 100%);
+    }
+}
+
+@media (max-width: 1050px) {
+    .page:has(.month-picker) .stg-globe-canvas {
+        width: min(280px, 75vw);
+    }
+}
