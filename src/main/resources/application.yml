@@ -8,6 +8,8 @@ spring:
         registration:
           zitadel:
             client-id: 401884253924741169
+            client-authentication-method: none
+            authorization-grant-type: authorization_code
             scope:
               - openid
               - profile
