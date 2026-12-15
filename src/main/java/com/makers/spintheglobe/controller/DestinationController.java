@@ -103,6 +103,16 @@ public class DestinationController {
             );
         }
 
+        // Check if any destinations matched
+        if (recommendations.isEmpty()) {
+
+            ModelAndView modelAndView =
+                    new ModelAndView("NoResults");
+
+            return modelAndView;
+        }
+
+
         // Sort from highest to lowest match
         recommendations.sort(
                 Comparator.comparingInt(

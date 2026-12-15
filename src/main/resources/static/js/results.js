@@ -31,6 +31,10 @@ window.addEventListener("load", () => {
 
     setTimeout(() => {
 
+        // Tell the map that the destination has been found
+        intro.classList.add("found");
+
+        // Reveal the destination message
         destination.style.opacity = "1";
         destination.style.transform =
             "translate(-50%, -50%) scale(1)";
@@ -39,9 +43,16 @@ window.addEventListener("load", () => {
 
     setTimeout(() => {
 
-        intro.style.display = "none";
+        // Fade out the searching screen
+        intro.classList.add("fade-out");
 
+        // Reveal the results
         results.classList.remove("hidden");
+
+        // Completely remove the intro after fading
+        setTimeout(() => {
+            intro.style.display = "none";
+        }, 1000);
 
     }, 5500);
 
