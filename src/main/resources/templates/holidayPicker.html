@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find your holiday | Spin the Globe</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<main class="page">
+
+    <header class="intro">
+        <p class="eyebrow">SPIN THE GLOBE</p>
+        <h1>Find your holiday</h1>
+        <p>Tell us what you love, and we’ll find the destination that fits you best.</p>
+    </header>
+
+    <form th:action="@{/holidayPicker}" method="post">
+
+        <section class="form-section">
+            <h2>When and where</h2>
+
+            <div class="fields two-columns">
+
+                <label>Budget
+                    <select name="budget" required>
+                        <option value="" disabled selected>Select a budget</option>
+                        <option value="Under £500">Under £500</option>
+                        <option value="£500 to £999">£500 to £999</option>
+                        <option value="£1,000 to £1,999">£1,000 to £1,999</option>
+                        <option value="£2,000 or more">£2,000 or more</option>
+                    </select>
+                </label>
+
+                <label>Ideal holiday weather
+                    <select name="weather" required>
+                        <option value="Any">I’m flexible</option>
+                        <option value="Hot">Hot</option>
+                        <option value="Cold">Cold</option>
+                    </select>
+                </label>
+
+                <label>Maximum travel time from London (hours)
+                    <input type="number"
+                           name="travelHours"
+                           min="1"
+                           max="24"
+                           step="1"
+                           placeholder="e.g. 8"
+                           required>
+                </label>
+
+            </div>
+
+            <fieldset class="month-picker">
+                <legend>When would you like to travel?</legend>
+                <p class="hint">Choose a month.</p>
+
+                <div class="month-range">
+                    <label>Month
+                        <select name="month" required>
+                            <option value="" disabled selected>Choose a month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </label>
+                </div>
+
+            </fieldset>
+        </section>
+
+        <section class="form-section">
+            <h2>Trip preferences</h2>
+
+            <p class="hint">
+                Choose how important each experience is to you,
+                from 1 (not much) to 5 (a lot).
+            </p>
+
+            <div class="fields two-columns">
+
+                <label>Beach
+                    <span class="slidecontainer">
+                        <input type="range"
+                               name="beach"
+                               min="1"
+                               max="5"
+                               step="1"
+                               value="3"
+                               class="beach-slider">
+                    </span>
+                </label>
+
+                <label>City
+                    <span class="slidecontainer">
+                        <input type="range"
+                               name="city"
+                               min="1"
+                               max="5"
+                               step="1"
+                               value="3"
+                               class="city-slider">
+                    </span>
+                </label>
+
+                <label>Outdoors
+                    <span class="slidecontainer">
+                        <input type="range"
+                               name="outdoors"
+                               min="1"
+                               max="5"
+                               step="1"
+                               value="3"
+                               class="outdoors-slider">
+                    </span>
+                </label>
+
+                <label>Culture / history
+                    <span class="slidecontainer">
+                        <input type="range"
+                               name="culture"
+                               min="1"
+                               max="5"
+                               step="1"
+                               value="3"
+                               class="culture-slider">
+                    </span>
+                </label>
+
+                <label>Wellness / relax
+                    <span class="slidecontainer">
+                        <input type="range"
+                               name="wellness"
+                               min="1"
+                               max="5"
+                               step="1"
+                               value="3"
+                               class="wellness-slider">
+                    </span>
+                </label>
+
+            </div>
+        </section>
+
+        <button type="submit">Find my holiday</button>
+
+    </form>
+</main>
+</body>
+</html>

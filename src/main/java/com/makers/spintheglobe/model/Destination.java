@@ -1,80 +1,51 @@
 package com.makers.spintheglobe.model;
 
+
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@Data
+@Entity
+@Table(name = "destinations")
+
 public class Destination {
-	private final String name;
-	private final String country;
-	private final String budget;
-	private final int monthFrom;
-	private final int monthTo;
-	private final double travelHoursFromLondon;
-	private final String weather;
-	private final int beach;
-	private final int city;
-	private final int outdoors;
-	private final int cultureHistory;
-	private final int wellnessRelax;
 
-	public Destination(String name, String country, String budget, int monthFrom, int monthTo, double travelHoursFromLondon,
-			String weather, int beach, int city, int outdoors, int cultureHistory, int wellnessRelax) {
-		this.name = name;
-		this.country = country;
-		this.budget = budget;
-		this.monthFrom = monthFrom;
-		this.monthTo = monthTo;
-		this.travelHoursFromLondon = travelHoursFromLondon;
-		this.weather = weather;
-		this.beach = beach;
-		this.city = city;
-		this.outdoors = outdoors;
-		this.cultureHistory = cultureHistory;
-		this.wellnessRelax = wellnessRelax;
-	}
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-	public String getName() {
-		return name;
-	}
+	private String name;
 
-	public String getCountry() {
-		return country;
-	}
+	private String country;
 
-	public String getBudget() {
-		return budget;
-	}
+	@Column(name = "estimated_cost")
+	private int estimatedCost;
 
-	public int getMonthFrom() {
-		return monthFrom;
-	}
+	@Column(name = "travel_hours", precision = 4, scale = 1)
+	private int travelHours;
 
-	public int getMonthTo() {
-		return monthTo;
-	}
+	private String weather;
 
-	public double getTravelHoursFromLondon() {
-		return travelHoursFromLondon;
-	}
+	private int beach;
 
-	public String getWeather() {
-		return weather;
-	}
+	private int city;
 
-	public int getBeach() {
-		return beach;
-	}
+	private int outdoors;
 
-	public int getCity() {
-		return city;
-	}
+	private int culture;
 
-	public int getOutdoors() {
-		return outdoors;
-	}
+	private int wellness;
 
-	public int getCultureHistory() {
-		return cultureHistory;
-	}
+	private String description;
 
-	public int getWellnessRelax() {
-		return wellnessRelax;
-	}
+
+	@Column(name = "image_url")
+	private String imageUrl;
 }
+
