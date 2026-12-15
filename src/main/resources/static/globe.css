@@ -1,0 +1,33 @@
+.stg-globe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1rem auto 2rem;
+}
+
+.stg-globe-canvas {
+    width: min(360px, 80vw);
+    aspect-ratio: 1;
+}
+
+.stg-globe-label {
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+}
+
+/* Wide screens: pin the globe to the right-hand side */
+@media (min-width: 1300px) {
+    .stg-globe {
+        position: fixed;
+        top: 50%;
+        right: 3rem;
+        transform: translateY(-50%);
+        margin: 0;
+        width: 300px;
+        z-index: 10;
+    }
+
+    .stg-globe-canvas {
+        width: 300px;
+    }
+}

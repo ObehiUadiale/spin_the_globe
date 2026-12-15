@@ -1,0 +1,23 @@
+ALTER TABLE destinations ADD COLUMN latitude DOUBLE PRECISION;
+ALTER TABLE destinations ADD COLUMN longitude DOUBLE PRECISION;
+
+UPDATE destinations SET latitude = 41.39,  longitude = 2.17     WHERE name = 'Barcelona';
+UPDATE destinations SET latitude = 41.90,  longitude = 12.50    WHERE name = 'Rome';
+UPDATE destinations SET latitude = 64.15,  longitude = -21.94   WHERE name = 'Reykjavik';
+UPDATE destinations SET latitude = -8.34,  longitude = 115.09   WHERE name = 'Bali';
+UPDATE destinations SET latitude = 25.20,  longitude = 55.27    WHERE name = 'Dubai';
+UPDATE destinations SET latitude = 48.86,  longitude = 2.35     WHERE name = 'Paris';
+UPDATE destinations SET latitude = 46.69,  longitude = 7.86     WHERE name = 'Interlaken';
+UPDATE destinations SET latitude = 13.76,  longitude = 100.50   WHERE name = 'Bangkok';
+UPDATE destinations SET latitude = 38.72,  longitude = -9.14    WHERE name = 'Lisbon';
+UPDATE destinations SET latitude = 52.37,  longitude = 4.90     WHERE name = 'Amsterdam';
+UPDATE destinations SET latitude = 36.39,  longitude = 25.46    WHERE name = 'Santorini';
+UPDATE destinations SET latitude = 35.68,  longitude = 139.69   WHERE name = 'Tokyo';
+UPDATE destinations SET latitude = 69.65,  longitude = 18.96    WHERE name = 'Tromso';
+UPDATE destinations SET latitude = 31.63,  longitude = -7.99    WHERE name = 'Marrakech';
+UPDATE destinations SET latitude = 50.08,  longitude = 14.44    WHERE name = 'Prague';
+UPDATE destinations SET latitude = 4.18,   longitude = 73.51    WHERE name = 'Maldives';
+UPDATE destinations SET latitude = 40.71,  longitude = -74.01   WHERE name = 'New York';
+UPDATE destinations SET latitude = -33.92, longitude = 18.42    WHERE name = 'Cape Town';
+UPDATE destinations SET latitude = -45.03, longitude = 168.66   WHERE name = 'Queenstown';
+UPDATE destinations SET latitude = 47.50,  longitude = 19.04    WHERE name = 'Budapest';
