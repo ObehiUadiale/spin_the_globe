@@ -7,7 +7,7 @@ spring:
             issuer-uri: https://acebook-5lvbbm.eu1.zitadel.cloud
         registration:
           zitadel:
-            client-id: 401883829393959767
+            client-id: 401884253924741169
             scope:
               - openid
               - profile

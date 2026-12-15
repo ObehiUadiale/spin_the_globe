@@ -15,14 +15,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @SpringBootTest
-class LandingPageControllerTest {
+class HolidayFormTests {
 	@Autowired
 	private WebApplicationContext context;
 
 	@Test
 	void showsHolidayPicker() throws Exception {
 		MockMvc mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
-		mockMvc.perform(get("/"))
+		mockMvc.perform(get("/details"))
 				.andExpect(status().isOk())
 				.andExpect(view().name("ResultsPage"))
 				.andExpect(content().string(containsString("Find your holiday")))
