@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="globe" class="stg-globe">
+    <link rel="stylesheet" th:href="@{/globe.css}">
+    <div id="stg-globe-canvas" class="stg-globe-canvas"></div>
+    <p id="stg-globe-label" class="stg-globe-label">Where will you go?</p>
+    <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+    <script th:src="@{/js/globe.js}" defer></script>
+</div>
+
+</body>
+</html>

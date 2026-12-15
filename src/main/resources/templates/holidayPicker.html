@@ -16,6 +16,8 @@
         <p>Tell us what you love, and we’ll find the destination that fits you best.</p>
     </header>
 
+    <div th:replace="~{fragments/globe :: globe}"></div>
+
     <form th:action="@{/holidayPicker}" method="post">
 
         <section class="form-section">
