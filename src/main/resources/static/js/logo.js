@@ -1,4 +1,4 @@
-const earth = document.getElementById("earth");
+const earth = document.getElementById("earth-overlay");
 
 earth.addEventListener("click", () => {
     earth.classList.add("spin");

@@ -9,15 +9,16 @@
 <body class="postcard-page">
 
 <header class="masthead">
-    <a class="stamp-logo" th:href="@{/}" href="#">
-        <span class="stamp-logo-inner">
-            <span class="stamp-logo-top">EST. 2026</span>
-            <span class="stamp-logo-name">Spin the Globe</span>
-            <span class="stamp-logo-bottom">LONDON</span>
-        </span>
-    </a>
+    <div class="logo-wrapper">
+        <img src="/images/Spin_The_Globe_Travel_Logo.png" class="custom-logo">
+
+        <img src="/images/earth.png"
+             class="earth-overlay"
+             id="earth-overlay">
+    </div>
     <a class="masthead-link" th:href="@{/details}" href="#">Plan my trip →</a>
 </header>
+
 
 <main>
     <section class="hero">
@@ -119,5 +120,8 @@
         });
     })();
 </script>
+
+<script src="/js/logo.js"></script>
+
 </body>
 </html>
