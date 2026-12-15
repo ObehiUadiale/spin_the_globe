@@ -1,225 +1,463 @@
-:root {
-    color: #23352f;
-    background: #f5f7f3;
+body:has(main.page .month-picker) {
+    --paper: #f5eddb;
+    --card: #fffbf0;
+    --navy: #203654;
+    --orange: #cc5028;
+    --teal: #1c7476;
+    --gold: #e8ad40;
+    --ink: #554b3d;
+
+    margin: 0;
+    color: var(--ink);
     font-family: Arial, sans-serif;
-    font-synthesis: none;
+
+    background-color: var(--paper);
+    background-image: radial-gradient(
+            rgba(100, 80, 40, 0.07) 0.7px,
+            transparent 0.7px
+    );
+    background-size: 25px 25px;
 }
 
-* {
+.page:has(.month-picker),
+.page:has(.month-picker) * {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    padding: 40px 18px;
-}
+/*page layout*/
 
-.page {
-    max-width: 700px;
+.page:has(.month-picker) {
+    max-width: 1250px;
     margin: 0 auto;
-}
-
-.intro {
-    margin-bottom: 28px;
-}
-
-.eyebrow {
-    margin-bottom: 8px;
-    color: #497561;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
-h1,
-h2,
-p {
-    margin-top: 0;
-}
-
-h1 {
-    margin-bottom: 8px;
-    font-size: 2rem;
-}
-
-.intro > p:last-child,
-.hint {
-    color: #65756e;
-}
-
-form,
-.results {
-    padding: 24px;
-    border: 1px solid #e0e7e1;
-    border-radius: 12px;
-    background: #fff;
-}
-
-.error,
-.no-results {
-    margin-bottom: 16px;
-    padding: 14px 16px;
-    border: 1px solid #e8c9c4;
-    border-radius: 8px;
-    color: #8a3026;
-    background: #fff3f1;
-}
-
-.form-section + .form-section {
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid #e8ede8;
-}
-
-h2 {
-    margin-bottom: 16px;
-    font-size: 1.1rem;
-}
-
-.hint {
-    margin-top: -8px;
-    font-size: 0.9rem;
-}
-
-.fields {
+    padding: 65px 35px 80px;
     display: grid;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas:"intro intro" "form globe";
+    column-gap: 65px;
+    row-gap: 40px;
+    align-items: start;
 }
 
-.two-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-label {
-    display: grid;
-    gap: 7px;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-input,
-select {
+.page:has(.month-picker) > form {
+    grid-area: form;
     width: 100%;
-    min-height: 42px;
-    padding: 9px 10px;
-    border: 1px solid #ccd7ce;
-    border-radius: 6px;
-    background: #fff;
-    color: inherit;
-    font: inherit;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 0;
 }
 
-.month-picker {
-    margin: 22px 0 0;
-    padding: 0;
-    border: 0;
+.page:has(.month-picker) .intro {
+    grid-area: intro;
+    text-align: center;
+    margin: 0 0 15px;
 }
 
-.month-picker legend {
-    margin-bottom: 8px;
-    font-size: 0.9rem;
+.page:has(.month-picker) .eyebrow {
+    color: var(--teal);
+    font-size: 15px;
     font-weight: 600;
+    letter-spacing: 3px;
+    margin: 0 0 18px;
 }
 
-.month-picker .hint {
-    margin: 0 0 12px;
+.page:has(.month-picker) .intro h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 5vw, 76px);
+    color: var(--navy);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 0 0 30px;
 }
 
-.month-range {
+.page:has(.month-picker) .intro h1::after {
+    content: "";
+    display: block;
+    width: 160px;
+    height: 9px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin: 12px auto 0;
+    transform: rotate(-3deg);
+}
+
+.page:has(.month-picker) .intro p:not(.eyebrow) {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 580px;
+    margin: 0 auto;
+    color: var(--ink);
+}
+
+/*form sections*/
+
+.page:has(.month-picker) .form-section {
+    position: relative;
+    background: var(--card);
+    border: 1px solid #ded3bd;
+    border-radius: 6px;
+    padding: 38px 32px 32px;
+    animation: postcard-arrival 0.6s ease both;
+}
+
+/* Border */
+
+.page:has(.month-picker) .form-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 9px;
+    border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(
+            -45deg,
+            var(--navy) 0px,
+            var(--navy) 12px,
+            var(--card) 12px,
+            var(--card) 24px,
+            var(--orange) 24px,
+            var(--orange) 36px,
+            var(--card) 36px,
+            var(--card) 48px
+    );
+}
+
+
+.page:has(.month-picker) .form-section:nth-of-type(2) {
+    animation-delay: 0.12s;
+}
+
+/* Section headings */
+
+.page:has(.month-picker) .form-section h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 31px;
+    font-style: italic;
+    color: var(--navy);
+    padding-right: 65px;
+    margin: 0 0 30px;
+    line-height: 1.2;
+}
+
+.page:has(.month-picker) .form-section h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 12px;
+    border-radius: 5px;
+}
+
+.page:has(.month-picker) .hint {
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: normal;
+    color: #817462;
+    margin: -8px 0 22px;
+}
+
+/* Form text input*/
+.page:has(.month-picker) .fields.two-columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 25px;
 }
 
-.results {
-    margin-top: 24px;
+.page:has(.month-picker) form label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
-.results h2 {
-    margin-bottom: 18px;
+/* Dropdowns and number inputs */
+
+.page:has(.month-picker) select,
+.page:has(.month-picker) input[type="number"] {
+    width: 100%;
+    height: 51px;
+    padding: 0 15px;
+    border: 1.5px solid #d8cbb4;
+    border-radius: 5px;
+    background-color: #fffdf7;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+
 }
 
-.recommendation-list {
-    display: grid;
-    gap: 12px;
+.page:has(.month-picker) select:invalid,
+.page:has(.month-picker) input::placeholder {
+    color: #958a78;
 }
 
-.recommendation {
+.page:has(.month-picker) select option {
+    color: var(--navy);
+    background: var(--card);
+}
+
+.page:has(.month-picker) select:hover,
+.page:has(.month-picker) input[type="number"]:hover {
+    border-color: var(--teal);
+}
+
+.page:has(.month-picker) select:focus,
+.page:has(.month-picker) input[type="number"]:focus {
+    outline: none;
+    border-color: var(--teal);
+    background-color: #ffffff;
+}
+
+/* Travel time takes up the full row */
+.page:has(.month-picker)
+.form-section:first-of-type
+.fields > label:last-child {
+    grid-column: 1 / -1;
+}
+
+/*month picker*/
+
+.page:has(.month-picker) .month-picker {
+    border: none;
+    border-top: 1px dashed #d5c8b1;
+    padding: 18px 0 0;
+    margin: 28px 0 0;
+    min-width: 0;
+}
+
+.page:has(.month-picker) .month-picker legend {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--navy);
+    padding: 0 12px 0 0;
+}
+
+.page:has(.month-picker) .month-picker .hint {
+    margin: 0 0 15px;
+}
+
+.page:has(.month-picker) .month-range {
+    display: block;
+    width: 100%;
+}
+
+/*preferences cards*/
+
+.page:has(.month-picker)
+.form-section:nth-of-type(2)
+.fields.two-columns {
+    gap: 15px;
+}
+
+.page:has(.month-picker)
+.form-section:nth-of-type(2)
+.fields > label {
+    background: #f8f3e7;
+    border: 1px solid #e5dbc7;
+    border-radius: 7px;
     padding: 18px;
-    border: 1px solid #e0e7e1;
-    border-radius: 9px;
-    background: #fbfcfa;
+    gap: 12px;
+    font-family: Georgia, serif;
+    font-size: 19px;
 }
 
-.recommendation:first-child {
-    border-color: #9ab7a2;
-    background: #f1f7f1;
+.page:has(.month-picker)
+.form-section:nth-of-type(2)
+.fields > label:last-child {
+    grid-column: 1 / -1;
 }
 
-.recommendation p,
-.recommendation h3 {
-    margin-bottom: 6px;
+/* Preference descriptions */
+
+.page:has(.month-picker)
+.form-section:nth-of-type(2)
+.fields > label::before {
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    line-height: 1;
 }
 
-.recommendation-label {
-    color: #497561;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+.page:has(.month-picker) label:has(.beach-slider)::before {
+    content: "🏖️";
 }
 
-.recommendation h3 {
-    font-size: 1.25rem;
+.page:has(.month-picker) label:has(.city-slider)::before {
+    content: "🏙️";
 }
 
-.destination-name {
-    color: #65756e;
+.page:has(.month-picker) label:has(.outdoors-slider)::before {
+    content: "🏔️";
 }
 
-.match-score {
-    color: #315f49;
-    font-size: 0.9rem;
-    font-weight: 700;
+.page:has(.month-picker) label:has(.culture-slider)::before {
+    content: "🏛️";
 }
 
-input:focus,
-select:focus {
-    outline: 2px solid #6d9d7e;
-    outline-offset: 1px;
+.page:has(.month-picker) label:has(.wellness-slider)::before {
+    content: "🌿";
 }
 
-button {
-    margin-top: 26px;
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 6px;
-    background: #315f49;
-    color: #fff;
+/*sliders*/
+
+.page:has(.month-picker) .slidecontainer {
+    display: block;
+    width: 100%;
+    padding-top: 6px;
+}
+
+/* Labels for sliders */
+
+.page:has(.month-picker) .slidecontainer::after {
+    content: "1            2            3            4            5";
+    display: block;
+    text-align: justify;
+    text-align-last: justify;
+    white-space: pre-wrap;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: #91836d;
+    margin-top: 8px;
+}
+
+/* Slider colours */
+
+.page:has(.month-picker) .beach-slider {
+    --slider-color: #1c7476;
+}
+
+.page:has(.month-picker) .city-slider {
+    --slider-color: #cc5028;
+}
+
+.page:has(.month-picker) .outdoors-slider {
+    --slider-color: #648052;
+}
+
+.page:has(.month-picker) .culture-slider {
+    --slider-color: #d59b32;
+}
+
+.page:has(.month-picker) .wellness-slider {
+    --slider-color: #b96c79;
+}
+
+.page:has(.month-picker) input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
     cursor: pointer;
-    font: inherit;
+    accent-color: var(--slider-color);
+}
+
+/* Slider track */
+
+.page:has(.month-picker)
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 20px;
+    background: color-mix(
+            in srgb,
+            var(--slider-color) 25%,
+            #f8f3e7
+    );
+}
+
+/* Chrome, Safari and Edge slider handle */
+
+.page:has(.month-picker)
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 23px;
+    height: 23px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--slider-color);
+    border: 3px solid #fffbf0;
+    box-shadow:
+            0 0 0 1px var(--slider-color),
+            0 3px 5px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease;
+}
+
+
+/*submit button*/
+
+.page:has(.month-picker) button[type="submit"] {
+    position: relative;
+    width: 100%;
+    background: var(--orange);
+    color: #fffdf7;
+    border: 2px solid #33291e;
+    border-radius: 7px;
+    padding: 22px 30px;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
     font-weight: 700;
+    letter-spacing: 0.2px;
+    box-shadow: 5px 6px 0 #33291e;
+    cursor: pointer;
+    transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            background-color 0.2s ease;
 }
 
-button:hover {
-    background: #244b38;
+.page:has(.month-picker) button[type="submit"]::after {
+    content: " →";
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 23px;
+    transition: transform 0.2s ease;
 }
 
-@media (max-width: 520px) {
-    body {
-        padding: 26px 14px;
-    }
+.page:has(.month-picker) button[type="submit"]:hover {
+    background: #b84320;
+    transform: translate(-2px, -2px);
+}
 
-    form {
-        padding: 18px;
-    }
+.page:has(.month-picker)
+button[type="submit"]:hover::after {
+    transform: translateX(5px);
+}
 
-    .two-columns {
-        grid-template-columns: 1fr;
-    }
+.page:has(.month-picker)
+button[type="submit"]:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 6px;
+}
 
-    .month-range {
-        grid-template-columns: 1fr;
+.page:has(.month-picker) > :not(.intro):not(form) {
+    grid-area: globe;
+}
+
+/*animations*/
+
+@keyframes postcard-arrival {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
+
 
