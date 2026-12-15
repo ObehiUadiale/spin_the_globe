@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spin the Globe | Wish you were here?</title>
+    <link rel="stylesheet" th:href="@{/landing.css}" href="../static/landing.css">
+</head>
+<body class="postcard-page">
+
+<header class="masthead">
+    <div class="logo-wrapper">
+        <img src="/images/Spin_The_Globe_Travel_Logo.png" class="custom-logo">
+
+        <img src="/images/earth.png"
+             class="earth-overlay"
+             id="earth-overlay">
+    </div>
+    <a class="masthead-link" th:href="@{/details}" href="#">Plan my trip →</a>
+</header>
+
+
+<main>
+    <section class="hero">
+        <div class="hero-text">
+            <p class="kicker">— A holiday picker for the indecisive —</p>
+            <h1>Wish you<br>were <em>here?</em></h1>
+            <p class="hero-lead">
+                Give the wheel a spin for a bit of fun, or tell us your budget, dates and
+                what you love and we'll find the place that's truly made for you.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-solid" th:href="@{/details}" href="#">Find my real match</a>
+                <button class="btn btn-outline" type="button" id="spin-button">Just spin it!</button>
+            </div>
+        </div>
+
+        <div class="wheel-area">
+            <div class="sunburst" aria-hidden="true"></div>
+            <div class="wheel-frame">
+                <span class="wheel-pointer" aria-hidden="true"></span>
+                <div class="wheel" id="wheel" aria-hidden="true">
+                    <span class="wheel-label" style="--i:0">Lisbon</span>
+                    <span class="wheel-label" style="--i:1">Kyoto</span>
+                    <span class="wheel-label" style="--i:2">Bali</span>
+                    <span class="wheel-label" style="--i:3">Rome</span>
+                    <span class="wheel-label" style="--i:4">Iceland</span>
+                    <span class="wheel-label" style="--i:5">Cancún</span>
+                    <span class="wheel-label" style="--i:6">Marrakech</span>
+                    <span class="wheel-label" style="--i:7">Santorini</span>
+                    <span class="wheel-hub">✦</span>
+                </div>
+            </div>
+            <p class="wheel-result" id="wheel-result" aria-live="polite">Where will you land?</p>
+        </div>
+    </section>
+
+    <section class="postcards" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="postcard-list">
+            <li class="postcard postcard-1">
+                <span class="postage" aria-hidden="true">1</span>
+                <span class="postmark" aria-hidden="true">LONDON</span>
+                <h3>Dear traveller,</h3>
+                <p>Tell us your budget, when you'd like to go, the weather you're after and how far you'll fly.</p>
+            </li>
+            <li class="postcard postcard-2">
+                <span class="postage" aria-hidden="true">2</span>
+                <span class="postmark" aria-hidden="true">LONDON</span>
+                <h3>What do you love?</h3>
+                <p>Rate beaches, cities, the outdoors, culture and a bit of relaxing from 1 to 5.</p>
+            </li>
+            <li class="postcard postcard-3">
+                <span class="postage" aria-hidden="true">3</span>
+                <span class="postmark" aria-hidden="true">LONDON</span>
+                <h3>Wish you were here!</h3>
+                <p>We find your best-fit destination, plus a few alternatives to daydream about.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="send-off">
+        <p class="send-off-script">Bon voyage!</p>
+        <h2>Your next postcard is waiting to be written.</h2>
+        <a class="btn btn-solid btn-large" th:href="@{/details}" href="#">Start planning</a>
+    </section>
+</main>
+
+<footer class="foot">
+    <p>Spin the Globe · Made with sunshine by the Spin the Globe team</p>
+</footer>
+
+<script>
+    (function () {
+        var wheel = document.getElementById("wheel");
+        var button = document.getElementById("spin-button");
+        var result = document.getElementById("wheel-result");
+        var places = ["Lisbon", "Kyoto", "Bali", "Rome", "Iceland", "Cancún", "Marrakech", "Santorini"];
+        var slice = 360 / places.length;
+        var rotation = 0;
+        var spinning = false;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        button.addEventListener("click", function () {
+            if (spinning) return;
+            spinning = true;
+            button.disabled = true;
+            result.textContent = "Spinning…";
+
+            rotation += 360 * 5 + Math.floor(Math.random() * 360);
+            wheel.style.transform = "rotate(" + rotation + "deg)";
+
+            setTimeout(function () {
+                var landedAngle = (360 - (rotation % 360)) % 360;
+                var place = places[Math.floor(landedAngle / slice)];
+                result.innerHTML = "Next stop: <strong>" + place + "</strong>! Want a proper match? Plan your trip.";
+                spinning = false;
+                button.disabled = false;
+            }, reduceMotion ? 50 : 4200);
+        });
+    })();
+</script>
+
+<script src="/js/logo.js"></script>
+
+</body>
+</html>
