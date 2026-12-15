@@ -114,10 +114,16 @@ public class DestinationController {
                 .limit(3)
                 .toList();
 
+        // getting the top destination and adding the reasons why
+        List<Recommendation> topDestination = recommendations.stream()
+                .limit(1)
+                .toList();
+
         ModelAndView modelAndView =
-                new ModelAndView("holidayResults");
+                new ModelAndView("ResultsPage");
 
         modelAndView.addObject("recommendations", topThree);
+        modelAndView.addObject("topDestination", topDestination);
 
         return modelAndView;
     }

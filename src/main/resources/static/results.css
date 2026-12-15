@@ -1,0 +1,146 @@
+body {
+    background: #f8f1e5;
+    font-family: Georgia, serif;
+    color: #2b2118;
+    margin: 0;
+    padding: 40px;
+}
+
+.results-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.travel-reveal {
+    position: relative;
+    text-align: center;
+}
+
+.world-map {
+    width: 100%;
+    max-width: 1000px;
+    opacity: 0.15;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.boarding-pass {
+    font-style: italic;
+    color: #d4572a;
+}
+
+.overlay h1 {
+    font-size: 3rem;
+    margin-bottom: 0;
+}
+
+.overlay h2 {
+    color: #d4572a;
+    font-size: 4rem;
+    margin: 0;
+}
+
+.overlay h3 {
+    font-size: 2rem;
+}
+
+.winner-card {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.winner-badge {
+    color: white;
+    background: #d4572a;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 50px;
+}
+
+.match-score {
+    font-size: 1.5rem;
+    color: #1f7a7a;
+    font-weight: bold;
+}
+
+.trip-details {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.runner-ups {
+    margin-top: 40px;
+}
+
+.runner-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.again-button {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 24px;
+    background: #d4572a;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    background: #f8f1e5;
+    z-index: 9999;
+}
+
+.intro-map {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.2;
+}
+
+#magnifier {
+    position: absolute;
+    width: 130px;
+    left: 15%;
+    top: 18%;
+    transition: all 1.2s ease;
+}
+
+#search-status {
+    position: absolute;
+    left: 50%;
+    top: 80%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+#destination-found {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 5rem;
+    color: #d4572a;
+    opacity: 0;
+}
