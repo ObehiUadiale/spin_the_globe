@@ -54,8 +54,11 @@ signed in gets sent to Zitadel.
 
 ### Validation errors when trying to run
 
-Means local db isn't up to date to most recent migration. Drop the databases with
-`dropdb spintheglobe_development` and `dropdb spintheglobe_test`. Re-create the databases with `createdb spintheglobe_development` and `createdb spintheglobe_test`.
+Means local db isn't up to date to most recent migration.
+Drop the databases with
+`dropdb spintheglobe_development` and `dropdb spintheglobe_test`.
+Re-create the databases with
+`createdb spintheglobe_development` and `createdb spintheglobe_test`.
 
 #### Postgres connection refused
 
