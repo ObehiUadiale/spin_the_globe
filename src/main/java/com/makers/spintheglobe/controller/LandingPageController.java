@@ -1,4 +1,4 @@
-package com.makers.spintheglobe.controllers;
+package com.makers.spintheglobe.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
