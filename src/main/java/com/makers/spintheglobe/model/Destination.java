@@ -47,5 +47,9 @@ public class Destination {
 
 	@Column(name = "image_url")
 	private String imageUrl;
+
+	private Double latitude;
+
+	private Double longitude;
 }
 

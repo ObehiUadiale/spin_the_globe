@@ -1,0 +1,82 @@
+.stg-globe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1rem auto 2rem;
+}
+
+.stg-globe-canvas {
+    width: min(360px, 80vw);
+    aspect-ratio: 1;
+}
+
+.stg-globe-label {
+    margin: 0.5rem 0 0;
+    font-weight: 600;
+}
+
+/* Wide screens: pin the globe to the right-hand side */
+@media (min-width: 1300px) {
+    .stg-globe {
+        position: fixed;
+        top: 50%;
+        right: 3rem;
+        transform: translateY(-50%);
+        margin: 0;
+        width: 300px;
+        z-index: 10;
+    }
+
+    .stg-globe-canvas {
+        width: 300px;
+    }
+}
+
+
+/*WE HAVE ADDDED THIS TO THE GLOBE, SAM CHECK*/
+/* Match the vintage travel theme */
+
+.stg-globe {
+    isolation: isolate;
+}
+
+.stg-globe-canvas {
+    filter: drop-shadow(0 12px 15px rgba(32, 54, 84, 0.15));
+}
+
+.stg-globe-label {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #203654;
+    background: #fffbf0;
+    border: 2px dashed #bcad92;
+    border-radius: 5px;
+    padding: 12px 20px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+/* Keep the globe alongside the form */
+
+@media (min-width: 1051px) {
+    .page:has(.month-picker) .stg-globe {
+        position: sticky;
+        top: 45px;
+        right: auto;
+        transform: none;
+        width: 100%;
+        margin: 0;
+        align-self: start;
+    }
+
+    .page:has(.month-picker) .stg-globe-canvas {
+        width: min(340px, 100%);
+    }
+}
+
+@media (max-width: 1050px) {
+    .page:has(.month-picker) .stg-globe-canvas {
+        width: min(280px, 75vw);
+    }
+}
