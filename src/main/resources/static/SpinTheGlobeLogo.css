@@ -1,0 +1,28 @@
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#earth {
+    width: 70px;
+    cursor: pointer;
+}
+
+#logo-text {
+    width: 180px;
+}
+
+.spin {
+    animation: spinEarth 2s ease-in-out;
+}
+
+@keyframes spinEarth {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
