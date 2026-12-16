@@ -33,6 +33,30 @@
         </form>
     </section>
 
+    <section class="form-section" th:if="${isOwner}">
+        <h2>Invite someone</h2>
+        <p class="hint">They need a Spin the Globe account. Enter the email they signed up with.</p>
+        <p class="error" th:if="${inviteError}" th:text="${inviteError}" role="alert"></p>
+        <p class="success" th:if="${inviteSuccess}" th:text="${inviteSuccess}" role="status"></p>
+
+        <form th:action="@{/groups/{id}/invite(id=${group.id})}" method="post">
+            <label>Email
+                <input type="email" name="email" placeholder="friend@example.com" required>
+            </label>
+            <button type="submit">Send invite</button>
+        </form>
+
+        <div th:unless="${pendingInvites.isEmpty()}">
+            <h3>Waiting for a reply</h3>
+            <ul class="member-list">
+                <li th:each="inv : ${pendingInvites}">
+                    <span th:text="${inv.invitee.username}">friend@example.com</span>
+                    <span class="badge">Pending</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
     <section class="form-section" th:unless="${isOwner}">
         <h2>Leave this group</h2>
         <p class="hint">You'll no longer see this group or its results.</p>
