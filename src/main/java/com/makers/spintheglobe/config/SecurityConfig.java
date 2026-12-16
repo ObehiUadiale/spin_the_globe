@@ -11,7 +11,8 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            ClientRegistrationRepository clients) throws Exception {
+                                            ClientRegistrationRepository clients,
+                                            SavingOidcUserService savingOidcUserService) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
@@ -22,6 +23,8 @@ public class SecurityConfig {
                 .oauth2Login(login -> login
                         .authorizationEndpoint(endpoint -> endpoint
                                 .authorizationRequestResolver(new SignupAwareResolver(clients)))
+                        .userInfoEndpoint(userInfo -> userInfo
+                                .oidcUserService(savingOidcUserService))
                         .failureUrl("/?loginError"));
 
         return http.build();
