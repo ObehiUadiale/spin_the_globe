@@ -1,5 +1,6 @@
 package com.makers.spintheglobe.controller;
 
+import com.makers.spintheglobe.controller.group.GroupController;
 import com.makers.spintheglobe.service.InvitationService;
 import com.makers.spintheglobe.repository.UserRepository;
 import com.makers.spintheglobe.config.SavingOidcUserService;

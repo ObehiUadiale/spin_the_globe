@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${group.name} + ' results | Spin the Globe'">Results | Spin the Globe</title>
+    <link rel="stylesheet" th:href="@{/groups.css}">
+</head>
+<body class="groups-page">
+<main class="page">
+    <header class="intro">
+        <p class="eyebrow"><a th:href="@{/groups/{id}(id=${group.id})}">← BACK TO GROUP</a></p>
+        <h1 th:text="${group.name}">Summer Fun</h1>
+        <p th:text="'Based on answers from ' + ${answeredCount} + ' members'">Based on answers from 3 members</p>
+    </header>
+
+    <p class="hint" th:if="${results.isEmpty()}">No destinations found.</p>
+
+    <ol class="group-results">
+        <li th:each="r, stat : ${results}" class="form-section result-card"
+            th:classappend="${stat.first} ? 'top-pick'">
+
+            <img class="result-image" th:src="${r.destination().imageUrl}" th:alt="${r.destination().name}">
+
+            <div class="result-body">
+                <p class="result-rank" th:text="${stat.first} ? '🏆 Top pick' : 'Option ' + ${stat.count}">Option 2</p>
+                <h2 th:text="${r.destination().name}">Lisbon</h2>
+                <p class="result-country" th:text="${r.destination().country}">Portugal</p>
+                <p class="result-score" th:text="${r.groupScore()} + '% group match'">82% group match</p>
+
+                <ul class="member-scores">
+                    <li th:each="ms : ${r.memberScores()}">
+                        <span th:text="${ms.user().username}">sam@example.com</span>
+                        <span class="badge" th:text="${ms.score()} + '%'">90%</span>
+                    </li>
+                </ul>
+            </div>
+        </li>
+    </ol>
+</main>
+</body>
+</html>
