@@ -6,9 +6,11 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.context.annotation.Profile;
 
 @EnableWebSecurity
 @Configuration
+@Profile("!test")
 public class SecurityConfig {
 
     @Bean
@@ -18,7 +20,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/", "/holidayPicker", "/error", "/favicon.ico",
+                                "/", "/error", "/favicon.ico",
                                 "/*.css", "/css/**", "/js/**", "/images/**"
                         ).permitAll()
                         .anyRequest().authenticated())
