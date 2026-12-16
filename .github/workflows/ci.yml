@@ -38,4 +38,8 @@ jobs:
         run: npx --yes playwright@1.64.0 install --with-deps chromium
 
       - name: Run tests
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/spintheglobe_test
+          SPRING_DATASOURCE_USERNAME: runner
+          SPRING_DATASOURCE_PASSWORD: ""
         run: ./gradlew test
