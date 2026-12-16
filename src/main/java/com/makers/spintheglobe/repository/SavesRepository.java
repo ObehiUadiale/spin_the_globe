@@ -12,4 +12,7 @@ public interface SavesRepository extends CrudRepository<Saves, Long> {
 
     // retrieves one save while checking who made it
     Optional<Saves> findByIdAndUserId(Long id, Long userId);
+
+    // checks whether a destination has already been saved by the user for buttons
+    boolean existsByUserIdAndDestination_Id(Long userId, Long destinationId);
 }

@@ -7,6 +7,8 @@
     box-sizing: border-box;
 }
 
+
+
 body {
     background: #f8f1e5;
     font-family: Georgia, serif;
@@ -464,4 +466,30 @@ body {
         width: 95px;
         height: 85px;
     }
+}
+
+/*styling added for the buttons to add to passport*/
+.winner-card form button,
+.runner-card form button {
+    background: #11263e;
+    color: #d8bd82;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.winner-card form button:hover:not(:disabled),
+.runner-card form button:hover:not(:disabled) {
+    background: #294763;
+}
+
+.winner-card form button:disabled,
+.runner-card form button:disabled {
+    background: #e8eee5;
+    color: #426345;
+    cursor: default;
 }
