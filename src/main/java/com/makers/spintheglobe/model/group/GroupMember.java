@@ -1,5 +1,6 @@
-package com.makers.spintheglobe.model;
+package com.makers.spintheglobe.model.group;
 
+import com.makers.spintheglobe.model.User;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Getter;

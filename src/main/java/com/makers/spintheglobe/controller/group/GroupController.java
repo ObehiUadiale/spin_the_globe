@@ -1,9 +1,14 @@
 package com.makers.spintheglobe.controller;
 
-import com.makers.spintheglobe.model.TripGroup;
 import com.makers.spintheglobe.model.User;
-import com.makers.spintheglobe.service.GroupService;
+import com.makers.spintheglobe.model.group.GroupAnswerForm;
+import com.makers.spintheglobe.model.group.GroupMember;
+import com.makers.spintheglobe.model.group.TripGroup;
+import com.makers.spintheglobe.service.GroupAnswerService;
+import com.makers.spintheglobe.service.group.GroupService;
 import com.makers.spintheglobe.service.UserService;
+import java.util.List;
+import java.util.Set;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
@@ -14,10 +19,13 @@ import org.springframework.web.bind.annotation.*;
 public class GroupController {
     private final GroupService groupService;
     private final UserService userService;
+    private final GroupAnswerService answerService;
 
-    public GroupController(GroupService groupService, UserService userService) {
+    public GroupController(GroupService groupService, UserService userService,
+                           GroupAnswerService answerService) {
         this.groupService = groupService;
         this.userService = userService;
+        this.answerService = answerService;
     }
 
     @GetMapping("/groups")
@@ -45,9 +53,16 @@ public class GroupController {
                             @AuthenticationPrincipal OidcUser oidcUser, Model model) {
         User user = userService.getCurrentUser(oidcUser);
         TripGroup group = groupService.getGroupForMember(id, user);
+        List<GroupMember> members = groupService.getActiveMembers(group);
+        Set<Long> answeredIds = answerService.getAnsweredUserIds(group);
+
         model.addAttribute("group", group);
-        model.addAttribute("members", groupService.getActiveMembers(group));
+        model.addAttribute("members", members);
         model.addAttribute("isOwner", group.getOwner().getId().equals(user.getId()));
+        model.addAttribute("answeredIds", answeredIds);
+        model.addAttribute("answeredCount",
+                members.stream().filter(m -> answeredIds.contains(m.getUser().getId())).count());
+        model.addAttribute("hasAnswered", answeredIds.contains(user.getId()));
         return "group";
     }
 
@@ -55,5 +70,32 @@ public class GroupController {
     public String leaveGroup(@PathVariable Long id, @AuthenticationPrincipal OidcUser oidcUser) {
         groupService.leaveGroup(id, userService.getCurrentUser(oidcUser));
         return "redirect:/groups";
+    }
+
+    @GetMapping("/groups/{id}/answer")
+    public String answerForm(@PathVariable Long id,
+                             @AuthenticationPrincipal OidcUser oidcUser, Model model) {
+        User user = userService.getCurrentUser(oidcUser);
+        TripGroup group = groupService.getGroupForMember(id, user);
+        model.addAttribute("group", group);
+        model.addAttribute("answers", answerService.getForm(group, user));
+        return "groupAnswer";
+    }
+
+    @PostMapping("/groups/{id}/answer")
+    public String saveAnswers(@PathVariable Long id,
+                              @ModelAttribute("answers") GroupAnswerForm answers,
+                              @AuthenticationPrincipal OidcUser oidcUser, Model model) {
+        User user = userService.getCurrentUser(oidcUser);
+        TripGroup group = groupService.getGroupForMember(id, user);
+
+        String error = answerService.validate(answers);
+        if (error != null) {
+            model.addAttribute("group", group);
+            model.addAttribute("error", error);
+            return "groupAnswer";
+        }
+        answerService.saveAnswers(group, user, answers);
+        return "redirect:/groups/" + id;
     }
 }

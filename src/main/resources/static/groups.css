@@ -343,4 +343,6 @@ body.groups-page {
         animation: none !important;
         transition: none !important;
     }
+
+    .groups-page .badge + .badge { margin-left: 8px; }
 }

@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${group.name} + ' | Spin the Globe'">Group | Spin the Globe</title>
-    <link rel="stylesheet" th:href="@{/groups.css}" href="groups.css">
+    <link rel="stylesheet" th:href="@{/groups.css}">
 </head>
 <body class="groups-page">
 <main class="page">
     <header class="intro">
-        <p class="eyebrow"><a th:href="@{/groups}" href="#">← MY GROUPS</a></p>
-        <h1 th:text="${group.name}">Summer Fun</h1>
+        <p class="eyebrow"><a th:href="@{/groups}">← MY GROUPS</a></p>
+        <h1 th:text="${group.name}">Group name</h1>
         <p th:text="${members.size()} + (${members.size()} == 1 ? ' member' : ' members')">1 member</p>
     </header>
 
@@ -18,10 +18,19 @@
         <h2>Members</h2>
         <ul class="member-list">
             <li th:each="m : ${members}">
-                <span th:text="${m.user.username}">sstandcumbe@gmail.com</span>
+                <span th:text="${m.user.username}">someone@example.com</span>
                 <span class="badge" th:if="${m.role == 'OWNER'}">Owner</span>
+                <span class="badge" th:if="${answeredIds.contains(m.user.id)}">Answered ✓</span>
             </li>
         </ul>
+    </section>
+
+    <section class="form-section">
+        <h2>Holiday preferences</h2>
+        <p class="hint" th:text="${answeredCount} + ' of ' + ${members.size()} + ' members have answered'">0 of 1 members have answered</p>
+        <form th:action="@{/groups/{id}/answer(id=${group.id})}" method="get">
+            <button type="submit" th:text="${hasAnswered} ? 'Edit your answers' : 'Fill in the form'">Fill in the form</button>
+        </form>
     </section>
 
     <section class="form-section" th:unless="${isOwner}">

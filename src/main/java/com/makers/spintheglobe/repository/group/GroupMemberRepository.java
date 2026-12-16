@@ -1,7 +1,7 @@
-package com.makers.spintheglobe.repository;
+package com.makers.spintheglobe.repository.group;
 
-import com.makers.spintheglobe.model.GroupMember;
-import com.makers.spintheglobe.model.TripGroup;
+import com.makers.spintheglobe.model.group.GroupMember;
+import com.makers.spintheglobe.model.group.TripGroup;
 import com.makers.spintheglobe.model.User;
 import java.util.List;
 import java.util.Optional;

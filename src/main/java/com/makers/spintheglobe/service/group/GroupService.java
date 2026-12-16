@@ -1,10 +1,10 @@
-package com.makers.spintheglobe.service;
+package com.makers.spintheglobe.service.group;
 
-import com.makers.spintheglobe.model.GroupMember;
-import com.makers.spintheglobe.model.TripGroup;
+import com.makers.spintheglobe.model.group.GroupMember;
+import com.makers.spintheglobe.model.group.TripGroup;
 import com.makers.spintheglobe.model.User;
-import com.makers.spintheglobe.repository.GroupMemberRepository;
-import com.makers.spintheglobe.repository.TripGroupRepository;
+import com.makers.spintheglobe.repository.group.GroupMemberRepository;
+import com.makers.spintheglobe.repository.group.TripGroupRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.http.HttpStatus;
