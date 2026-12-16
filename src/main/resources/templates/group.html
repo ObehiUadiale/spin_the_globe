@@ -2,25 +2,35 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${group.name} + ' | Spin the Globe'">Group | Spin the Globe</title>
-    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/groups.css}" href="groups.css">
 </head>
-<body>
+<body class="groups-page">
 <main class="page">
-    <a th:href="@{/groups}">← My groups</a>
-    <h1 th:text="${group.name}">Group name</h1>
+    <header class="intro">
+        <p class="eyebrow"><a th:href="@{/groups}" href="#">← MY GROUPS</a></p>
+        <h1 th:text="${group.name}">Summer Fun</h1>
+        <p th:text="${members.size()} + (${members.size()} == 1 ? ' member' : ' members')">1 member</p>
+    </header>
 
-    <h2>Members</h2>
-    <ul>
-        <li th:each="m : ${members}">
-            <span th:text="${m.user.username}">someone@example.com</span>
-            <strong th:if="${m.role == 'OWNER'}">(owner)</strong>
-        </li>
-    </ul>
+    <section class="form-section">
+        <h2>Members</h2>
+        <ul class="member-list">
+            <li th:each="m : ${members}">
+                <span th:text="${m.user.username}">sstandcumbe@gmail.com</span>
+                <span class="badge" th:if="${m.role == 'OWNER'}">Owner</span>
+            </li>
+        </ul>
+    </section>
 
-    <form th:unless="${isOwner}" th:action="@{/groups/{id}/leave(id=${group.id})}" method="post">
-        <button type="submit">Leave group</button>
-    </form>
+    <section class="form-section" th:unless="${isOwner}">
+        <h2>Leave this group</h2>
+        <p class="hint">You'll no longer see this group or its results.</p>
+        <form th:action="@{/groups/{id}/leave(id=${group.id})}" method="post">
+            <button type="submit" class="button-secondary">Leave group</button>
+        </form>
+    </section>
 </main>
 </body>
 </html>

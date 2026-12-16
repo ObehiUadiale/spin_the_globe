@@ -2,28 +2,38 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My groups | Spin the Globe</title>
-    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/groups.css}" href="groups.css">
 </head>
-<body>
+<body class="groups-page">
 <main class="page">
-    <h1>My groups</h1>
+    <header class="intro">
+        <p class="eyebrow">SPIN THE GLOBE</p>
+        <h1>My groups</h1>
+        <p>Plan a trip together. Create a group, invite friends, and find a destination everyone will love.</p>
+    </header>
 
-    <p th:if="${groups.isEmpty()}">You're not in any groups yet.</p>
-    <ul th:unless="${groups.isEmpty()}">
-        <li th:each="g : ${groups}">
-            <a th:href="@{/groups/{id}(id=${g.id})}" th:text="${g.name}">Group name</a>
-        </li>
-    </ul>
+    <section class="form-section">
+        <h2>Your groups</h2>
+        <p class="hint" th:if="${groups.isEmpty()}">You're not in any groups yet.</p>
+        <ul class="group-list" th:unless="${groups.isEmpty()}">
+            <li th:each="g : ${groups}">
+                <a th:href="@{/groups/{id}(id=${g.id})}" th:text="${g.name}" href="#">Summer Fun</a>
+            </li>
+        </ul>
+    </section>
 
-    <h2>Create a group</h2>
-    <p class="error" th:if="${error}" th:text="${error}"></p>
-    <form th:action="@{/groups}" method="post">
-        <label>Group name
-            <input type="text" name="name" maxlength="100" required>
-        </label>
-        <button type="submit">Create group</button>
-    </form>
+    <section class="form-section">
+        <h2>Create a group</h2>
+        <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
+        <form th:action="@{/groups}" method="post">
+            <label>Group name
+                <input type="text" name="name" maxlength="100" placeholder="e.g. Summer trip 2027" required>
+            </label>
+            <button type="submit">Create group</button>
+        </form>
+    </section>
 </main>
 </body>
 </html>
