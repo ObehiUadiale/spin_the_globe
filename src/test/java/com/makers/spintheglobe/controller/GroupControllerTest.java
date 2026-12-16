@@ -1,5 +1,7 @@
 package com.makers.spintheglobe.controller;
 
+import com.makers.spintheglobe.service.InvitationService;
+import com.makers.spintheglobe.repository.UserRepository;
 import com.makers.spintheglobe.config.SavingOidcUserService;
 import com.makers.spintheglobe.config.SecurityConfig;
 import com.makers.spintheglobe.model.User;
@@ -39,6 +41,8 @@ class GroupControllerTest {
     @MockitoBean GroupService groupService;
     @MockitoBean UserService userService;
     @MockitoBean GroupAnswerService answerService;
+    @MockitoBean InvitationService invitationService;
+    @MockitoBean UserRepository userRepository;
 
     // Needed by SecurityConfig, mocked so the test never contacts Zitadel
     @MockitoBean SavingOidcUserService savingOidcUserService;
@@ -124,6 +128,7 @@ class GroupControllerTest {
         when(groupService.getGroupForMember(5L, sam)).thenReturn(summerTrip);
         when(groupService.getActiveMembers(summerTrip)).thenReturn(List.of(ownerMembership()));
         when(answerService.getAnsweredUserIds(summerTrip)).thenReturn(Set.of(1L));
+        when(invitationService.getPendingForGroup(summerTrip)).thenReturn(List.of());
 
         mockMvc.perform(get("/groups/5").with(oidcLogin()))
                 .andExpect(status().isOk())

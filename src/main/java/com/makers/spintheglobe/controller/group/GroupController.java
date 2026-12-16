@@ -5,8 +5,9 @@ import com.makers.spintheglobe.model.group.GroupAnswerForm;
 import com.makers.spintheglobe.model.group.GroupMember;
 import com.makers.spintheglobe.model.group.TripGroup;
 import com.makers.spintheglobe.service.GroupAnswerService;
-import com.makers.spintheglobe.service.group.GroupService;
+import com.makers.spintheglobe.service.InvitationService;
 import com.makers.spintheglobe.service.UserService;
+import com.makers.spintheglobe.service.group.GroupService;
 import java.util.List;
 import java.util.Set;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,18 +15,21 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class GroupController {
     private final GroupService groupService;
     private final UserService userService;
     private final GroupAnswerService answerService;
+    private final InvitationService invitationService;
 
     public GroupController(GroupService groupService, UserService userService,
-                           GroupAnswerService answerService) {
+                           GroupAnswerService answerService, InvitationService invitationService) {
         this.groupService = groupService;
         this.userService = userService;
         this.answerService = answerService;
+        this.invitationService = invitationService;
     }
 
     @GetMapping("/groups")
@@ -63,6 +67,7 @@ public class GroupController {
         model.addAttribute("answeredCount",
                 members.stream().filter(m -> answeredIds.contains(m.getUser().getId())).count());
         model.addAttribute("hasAnswered", answeredIds.contains(user.getId()));
+        model.addAttribute("pendingInvites", invitationService.getPendingForGroup(group));
         return "group";
     }
 
@@ -96,6 +101,22 @@ public class GroupController {
             return "groupAnswer";
         }
         answerService.saveAnswers(group, user, answers);
+        return "redirect:/groups/" + id;
+    }
+
+    @PostMapping("/groups/{id}/invite")
+    public String invite(@PathVariable Long id, @RequestParam String email,
+                         @AuthenticationPrincipal OidcUser oidcUser,
+                         RedirectAttributes redirectAttributes) {
+        User user = userService.getCurrentUser(oidcUser);
+        TripGroup group = groupService.getGroupForMember(id, user);
+
+        String error = invitationService.sendInvite(group, user, email);
+        if (error != null) {
+            redirectAttributes.addFlashAttribute("inviteError", error);
+        } else {
+            redirectAttributes.addFlashAttribute("inviteSuccess", "Invite sent to " + email.trim() + ".");
+        }
         return "redirect:/groups/" + id;
     }
 }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invites | Spin the Globe</title>
+    <link rel="stylesheet" th:href="@{/groups.css}">
+</head>
+<body class="groups-page">
+<main class="page">
+    <header class="intro">
+        <p class="eyebrow"><a th:href="@{/groups}">← MY GROUPS</a></p>
+        <h1>Invites</h1>
+        <p>Trips your friends want you to join.</p>
+    </header>
+
+    <section class="form-section">
+        <h2>Pending invites</h2>
+        <p class="hint" th:if="${invites.isEmpty()}">You don't have any invites right now.</p>
+
+        <ul class="member-list" th:unless="${invites.isEmpty()}">
+            <li th:each="inv : ${invites}" class="invite">
+                <span>
+                    <strong th:text="${inv.group.name}">Summer trip</strong>
+                    <br><small th:text="'from ' + ${inv.inviter.username}">from sam@example.com</small>
+                </span>
+                <span class="invite-actions">
+                    <form th:action="@{/invites/{id}/accept(id=${inv.id})}" method="post">
+                        <button type="submit">Accept</button>
+                    </form>
+                    <form th:action="@{/invites/{id}/decline(id=${inv.id})}" method="post">
+                        <button type="submit" class="button-secondary">Decline</button>
+                    </form>
+                </span>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
