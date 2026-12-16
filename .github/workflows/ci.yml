@@ -3,8 +3,7 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -33,7 +32,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Install Playwright Chromium
-
 
         run: npx --yes playwright@1.64.0 install --with-deps chromium
 
