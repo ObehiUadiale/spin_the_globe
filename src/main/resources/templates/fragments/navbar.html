@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+</head>
+<body>
+
+<nav th:fragment="navbar">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/holidayPicker}">Holiday picker</a>
+
+    <div sec:authorize="!isAuthenticated()">
+        <a th:href="@{/oauth2/authorization/zitadel}">Log in</a>
+        <a th:href="@{/oauth2/authorization/zitadel(signup=true)}">Sign up</a>
+    </div>
+
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+</body>
+</html>
