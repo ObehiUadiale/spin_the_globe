@@ -450,11 +450,12 @@ main {
 
 .postcard h3 {
     margin: 0.5rem 0 0.75rem;
-    padding-right: 5rem;
+    padding-right: 7rem;
     font-family: var(--serif);
     font-size: 1.35rem;
     font-style: italic;
     color: var(--navy);
+
 }
 
 .postcard p {
@@ -486,6 +487,46 @@ main {
 .send-off h2 {
     margin-bottom: 2rem;
     color: var(--paper);
+}
+
+/* ----- Group mode ----- */
+
+.hero-group-link {
+    margin: 1.5rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.hero-group-link a {
+    color: var(--teal-dark);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--mustard);
+}
+
+.hero-group-link a:hover,
+.hero-group-link a:focus-visible {
+    border-color: var(--teal);
+}
+
+.group-mode h2 {
+    margin-bottom: 1rem;
+}
+
+.section-lead {
+    max-width: 34rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+}
+
+.send-off-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
 }
 
 /* ----- Footer ----- */
