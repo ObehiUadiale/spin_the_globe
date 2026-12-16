@@ -2,7 +2,14 @@ package com.makers.spintheglobe.controller;
 
 import com.makers.spintheglobe.model.Destination;
 import com.makers.spintheglobe.model.Recommendation;
+import com.makers.spintheglobe.model.Saves;
+import com.makers.spintheglobe.model.User;
 import com.makers.spintheglobe.repository.DestinationRepository;
+import com.makers.spintheglobe.repository.SavesRepository;
+import com.makers.spintheglobe.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,10 +25,16 @@ public class DestinationController {
 
 
     private final DestinationRepository destinationRepository;
+    private final UserRepository userRepository;
+    private final SavesRepository savesRepository;
 
     public DestinationController(
-            DestinationRepository destinationRepository) {
+            DestinationRepository destinationRepository,
+            UserRepository userRepository,
+            SavesRepository savesRepository) {
         this.destinationRepository = destinationRepository;
+        this.userRepository = userRepository;
+        this.savesRepository = savesRepository;
     }
 
         @GetMapping("/holidayPicker")
@@ -33,7 +46,7 @@ public class DestinationController {
 
 //logic when submitting the form for preferences
     @PostMapping("/holidayPicker")
-    public ModelAndView findHoliday(
+    public ModelAndView findHoliday(@AuthenticationPrincipal OAuth2User principal,
             @RequestParam String budget,
             @RequestParam String weather,
             @RequestParam int travelHours,
@@ -44,8 +57,13 @@ public class DestinationController {
             @RequestParam int culture,
             @RequestParam int wellness) {
 
+
         Iterable<Destination> destinations =
                 destinationRepository.findAll();
+        String email = principal.getAttribute("email");
+        User currentUser = userRepository.findUserByUsername(email)
+                .orElseGet(() -> userRepository.save(new User(email, true)));
+        Long userId = currentUser.getId();
 
         List<Recommendation> recommendations = new ArrayList<>();
         List<String> reasonsForMatches = new ArrayList<>();
@@ -193,7 +211,7 @@ public class DestinationController {
                 destinationName, reasonsForMatches, negatives);
 
 
-
+        // code to set the destination as discovered
 
         ModelAndView modelAndView =
                 new ModelAndView("ResultsPage");
@@ -204,7 +222,17 @@ public class DestinationController {
         modelAndView.addObject("reasonsForMatches", reasonsForMatches);
         modelAndView.addObject("negatives", negatives);
 
-
+        // creating a new save
+        Saves save = new Saves();
+        save.setUserId(userId);
+        save.setDestination(destination);
+        save.setMatchPercentage(topDestination.getFirst().getMatchPercentage());
+        save.setTravelMonth(java.time.Month.of(month).name()); // assumes month is 1-12
+        save.setWeather(destination.getWeather());
+        save.setFlightDuration(destination.getTravelHours() + " hours");
+        save.setPreferences("beach=%d, city=%d, outdoors=%d, culture=%d, wellness=%d"
+                .formatted(beach, city, outdoors, culture, wellness));
+        savesRepository.save(save);
 
 
         return modelAndView;

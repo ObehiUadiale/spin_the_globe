@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Discoveries</title>
+    <link rel="stylesheet" href="/passport.css">
+</head>
+<body>
+<h1>My Discoveries</h1>
+<a th:href="@{/passport}">Passport cover</a>
+<a th:href="@{/holidayPicker}">Find a holiday</a>
+
+<main class="book">
+    <p class="empty" th:if="${#lists.isEmpty(entries)}">No discoveries yet.</p>
+
+    <div th:each="entry : ${entries}">
+        <img th:if="${entry.destination.imageUrl != null}"
+             th:src="@{${entry.destination.imageUrl}}"
+             th:alt="${entry.destination.name}">
+
+        <h2 th:text="${entry.destination.name}"></h2>
+        <p th:text="${entry.destination.country}"></p>
+        <p th:text="${entry.matchPercentage} + '% match'"></p>
+        <p th:if="${entry.travelMonth != null}" th:text="'Month: ' + ${entry.travelMonth}"></p>
+        <p th:text="'Weather: ' + ${entry.weather}"></p>
+        <p th:text="'Flight: ' + ${entry.flightDuration}"></p>
+
+        <form th:action="@{/passport/{id}/remove(id=${entry.id})}" method="post">
+            <button type="submit">Remove</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>
