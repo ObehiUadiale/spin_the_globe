@@ -189,4 +189,82 @@ class GroupControllerTest {
                 .andExpect(model().attribute("error", "Choose a budget."));
         verify(answerService, never()).saveAnswers(any(), any(), any());
     }
+
+    // ---------- invites ----------
+
+    @Test
+    void ownerCanSendAnInvite() throws Exception {
+        User owner = new User("sam@example.com", true);
+        owner.setId(1L);
+        TripGroup trip = new TripGroup();
+        trip.setId(1L);
+        trip.setOwner(owner);
+        when(userService.getCurrentUser(any())).thenReturn(owner);
+        when(groupService.getGroupForMember(1L, owner)).thenReturn(trip);
+        when(invitationService.sendInvite(trip, owner, " jo@example.com ")).thenReturn(null);
+
+        mockMvc.perform(post("/groups/1/invite").param("email", " jo@example.com ")
+                        .with(oidcLogin()).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/groups/1"))
+                .andExpect(flash().attribute("inviteSuccess", "Invite sent to jo@example.com."));
+    }
+
+    @Test
+    void inviteErrorIsShownOnTheGroupPage() throws Exception {
+        User owner = new User("sam@example.com", true);
+        owner.setId(1L);
+        TripGroup trip = new TripGroup();
+        trip.setId(1L);
+        trip.setOwner(owner);
+        when(userService.getCurrentUser(any())).thenReturn(owner);
+        when(groupService.getGroupForMember(1L, owner)).thenReturn(trip);
+        when(invitationService.sendInvite(trip, owner, "nobody@example.com"))
+                .thenReturn("No one with that email has a Spin the Globe account yet.");
+
+        mockMvc.perform(post("/groups/1/invite").param("email", "nobody@example.com")
+                        .with(oidcLogin()).with(csrf()))
+                .andExpect(redirectedUrl("/groups/1"))
+                .andExpect(flash().attribute("inviteError",
+                        "No one with that email has a Spin the Globe account yet."))
+                .andExpect(flash().attributeCount(1));
+    }
+
+    @Test
+    void nonOwnerCannotInvite() throws Exception {
+        User member = new User("jo@example.com", true);
+        member.setId(2L);
+        TripGroup trip = new TripGroup();
+        trip.setId(1L);
+        when(userService.getCurrentUser(any())).thenReturn(member);
+        when(groupService.getGroupForMember(1L, member)).thenReturn(trip);
+        when(invitationService.sendInvite(eq(trip), eq(member), any()))
+                .thenThrow(new ResponseStatusException(HttpStatus.FORBIDDEN));
+
+        mockMvc.perform(post("/groups/1/invite").param("email", "alex@example.com")
+                        .with(oidcLogin()).with(csrf()))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void nonMemberCannotInvite() throws Exception {
+        User stranger = new User("alex@example.com", true);
+        when(userService.getCurrentUser(any())).thenReturn(stranger);
+        when(groupService.getGroupForMember(1L, stranger))
+                .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        mockMvc.perform(post("/groups/1/invite").param("email", "jo@example.com")
+                        .with(oidcLogin()).with(csrf()))
+                .andExpect(status().isNotFound());
+
+        verify(invitationService, never()).sendInvite(any(), any(), any());
+    }
+
+    @Test
+    void inviteWithoutCsrfIsBlocked() throws Exception {
+        mockMvc.perform(post("/groups/1/invite").param("email", "jo@example.com").with(oidcLogin()))
+                .andExpect(status().isForbidden());
+
+        verify(invitationService, never()).sendInvite(any(), any(), any());
+    }
 }
