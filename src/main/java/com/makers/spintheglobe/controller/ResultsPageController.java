@@ -8,7 +8,8 @@ public class ResultsPageController {
 
     @GetMapping("/results_page")
     public String resultsPage() {
-        return "ResultsPage";
+
+        return "redirect:/holidayPicker";
     }
 
 }

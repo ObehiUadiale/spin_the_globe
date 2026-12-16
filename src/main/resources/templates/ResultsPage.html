@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Holiday Results | Spin The Globe</title>
+    <link rel="stylesheet" href="/results.css">
+</head>
+<body>
+
+<div id="intro-screen">
+
+    <img src="/images/Colorful_Transparent_World_Map.png"
+         class="intro-map"
+         alt="World Map">
+
+    <img src="/images/magnifying-glass.png"
+         id="magnifier"
+         alt="Searching">
+
+    <div id="search-status">
+
+        Searching the world...
+
+    </div>
+
+    <div id="destination-found">
+
+        DESTINATION FOUND
+
+    </div>
+
+</div>
+
+<div class="results-container hidden">
+
+    <div class="travel-reveal">
+        <img src="/images/Colorful_Transparent_World_Map.png"
+             class="world-map"
+             alt="World Map">
+
+        <div class="overlay">
+            <p class="boarding-pass">✈ Boarding Pass Generated</p>
+
+            <h1>Your Perfect Match</h1>
+
+            <h2 th:text="${recommendations[0].destination.name}">
+                Lisbon
+            </h2>
+
+            <h3 th:text="${recommendations[0].destination.country}">
+                Portugal
+            </h3>
+        </div>
+    </div>
+
+
+    <section class="winner-card">
+
+        <!-- DESTINATION IMAGE -->
+        <div class="winner-image-wrap">
+
+            <img class="winner-image"
+                 th:src="${recommendations[0].destination.imageUrl}"
+                 th:alt="${recommendations[0].destination.name}">
+
+            <div class="winner-badge">
+                🏆 TOP MATCH
+            </div>
+
+        </div>
+
+
+        <!-- DESTINATION INFORMATION -->
+        <div class="winner-content">
+
+            <p class="boarding-pass">✈ YOUR DESTINATION</p>
+
+            <h2 th:text="${recommendations[0].destination.name}">
+                Lisbon
+            </h2>
+
+            <p class="match-score"
+               th:text="${recommendations[0].matchPercentage + '% Match'}">
+                95% Match
+            </p>
+
+            <p class="description"
+               th:text="${recommendations[0].destination.description}">
+            </p>
+
+            <div class="trip-details">
+
+                <div class="detail">
+                    💷
+                    <span th:text="${'£' + recommendations[0].destination.estimatedCost}">
+                </span>
+                </div>
+
+                <div class="detail">
+                    ✈️
+                    <span th:text="${recommendations[0].destination.travelHours + ' hrs'}">
+                </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROS AND CONS -->
+        <div class="match-reasons">
+
+            <div class="pros">
+                <h3>✓ Why you'll love it</h3>
+
+                <ul>
+                    <li th:each="reason : ${reasonsForMatches}"
+                        th:text="${reason}">
+                    </li>
+                </ul>
+            </div>
+
+            <div class="cons">
+                <h3>! Things to consider</h3>
+
+                <ul>
+                    <li th:each="negative : ${negatives}"
+                        th:text="${negative}">
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="runner-ups">
+
+        <h2>Other Destinations You Might Love</h2>
+
+        <div class="runner-card"
+             th:each="recommendation, stat : ${recommendations}"
+             th:if="${stat.index > 0 and stat.index < 3}">
+
+            <img class="runner-image"
+                 th:src="${recommendation.destination.imageUrl}"
+                 th:alt="${recommendation.destination.name}">
+
+            <div class="runner-content">
+
+            <span class="runner-place"
+                  th:text="${'OPTION ' + (stat.index + 1)}">
+            </span>
+
+                <h3 th:text="${recommendation.destination.name}">
+                    Amsterdam
+                </h3>
+
+                <p th:text="${recommendation.destination.country}">
+                    Netherlands
+                </p>
+
+                <strong class="runner-score"
+                        th:text="${recommendation.matchPercentage + '% Match'}">
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <a class="again-button"
+       th:href="@{/holidayPicker}">
+
+        Find Another Adventure
+
+    </a>
+
+</div>
+
+<script src="/js/results.js"></script>
+
+</body>
+</html>

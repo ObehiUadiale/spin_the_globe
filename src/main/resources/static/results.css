@@ -1,0 +1,467 @@
+
+/* =========================================
+   1. GENERAL PAGE STYLING
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8f1e5;
+    font-family: Georgia, serif;
+    color: #2b2118;
+    margin: 0;
+    padding: 40px;
+}
+
+.results-container {
+    max-width: 1200px;
+    margin: auto;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.2s ease;
+}
+
+.results-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   2. WORLD MAP BEHIND HEADING
+========================================= */
+
+.travel-reveal {
+    position: relative;
+    max-width: 1000px;
+    min-height: 300px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.world-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.12;
+    z-index: 0;
+}
+
+.overlay {
+    position: relative;
+    z-index: 1;
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay h1 {
+    font-size: 3rem;
+    margin-bottom: 0;
+}
+
+.overlay h2 {
+    color: #d4572a;
+    font-size: 4rem;
+    margin: 0;
+}
+
+.overlay h3 {
+    font-size: 2rem;
+}
+
+.boarding-pass {
+    font-style: italic;
+    color: #d4572a;
+}
+
+
+/* =========================================
+   3. SEARCHING INTRO
+========================================= */
+
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    background: #f8f1e5;
+    z-index: 9999;
+    transition: opacity 1s ease;
+}
+
+#intro-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-map {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+/* Map fades when destination is found */
+
+#intro-screen.found .intro-map {
+    opacity: 0.12;
+}
+
+
+/* SEARCHING TEXT */
+
+#search-status {
+    position: absolute;
+    left: 50%;
+    top: 80%;
+    width: max-content;
+    max-width: 90%;
+    transform: translateX(-50%);
+
+    color: white;
+    background: rgba(35, 58, 94, 0.85);
+
+    padding: 12px 24px;
+    border-radius: 30px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+
+    transition: color 1s ease, background 1s ease;
+}
+
+/* Searching text changes colour */
+
+#intro-screen.found #search-status {
+    color: #2b2118;
+    background: transparent;
+}
+
+
+/* DESTINATION FOUND MESSAGE */
+
+#destination-found {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: #d4572a;
+
+    opacity: 0;
+
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#destination-found.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* MAGNIFYING GLASS */
+
+#magnifier {
+    position: absolute;
+    width: 130px;
+    left: 15%;
+    top: 18%;
+    transition: all 1.2s ease;
+}
+
+
+/* =========================================
+   4. MAIN WINNING DESTINATION
+========================================= */
+
+.winner-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0;
+
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(43,33,24,0.08);
+
+    animation: cardReveal 1s ease;
+}
+
+
+/* DESTINATION IMAGE */
+
+.winner-image-wrap {
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+}
+
+.winner-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+
+/* TOP MATCH LABEL */
+
+.winner-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+
+    padding: 9px 15px;
+
+    background: #d4572a;
+    color: white;
+
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+
+/* DESTINATION INFORMATION */
+
+.winner-content {
+    padding: 35px;
+    align-self: center;
+}
+
+.winner-content h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin: 10px 0;
+}
+
+.winner-content .boarding-pass {
+    color: #d4572a;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.match-score {
+    font-size: 1.7rem;
+    color: #1f7a7a;
+    font-weight: bold;
+}
+
+.description {
+    line-height: 1.8;
+    max-width: 42ch;
+}
+
+
+/* BUDGET AND TRAVEL TIME */
+
+.trip-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.detail {
+    font-size: 1.05rem;
+}
+
+
+/* =========================================
+   5. PROS AND CONS
+========================================= */
+
+.match-reasons {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    padding: 25px;
+    margin: 0;
+}
+
+.pros,
+.cons {
+    padding: 22px;
+    border-radius: 12px;
+    background: #f8f1e5;
+}
+
+.pros h3 {
+    color: #1f7a7a;
+}
+
+.cons h3 {
+    color: #d4572a;
+}
+
+.match-reasons li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   6. RUNNER-UP DESTINATIONS
+========================================= */
+
+.runner-ups {
+    max-width: 1000px;
+    margin: 45px auto;
+}
+
+.runner-ups > h2 {
+    margin-bottom: 22px;
+}
+
+.runner-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    background: white;
+    padding: 15px;
+    margin-bottom: 18px;
+
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(43,33,24,0.06);
+
+    transition: transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.runner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(43,33,24,0.1);
+}
+
+.runner-image {
+    width: 125px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.runner-content h3 {
+    margin: 5px 0;
+    font-size: 1.4rem;
+}
+
+.runner-place {
+    color: #d4572a;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.runner-score {
+    color: #1f7a7a;
+}
+
+
+/* =========================================
+   7. BUTTONS
+========================================= */
+
+.again-button {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 24px;
+
+    background: #d4572a;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 8px;
+
+    transition: background 0.3s ease;
+}
+
+.again-button:hover {
+    background: #b94721;
+}
+
+
+/* =========================================
+   8. ANIMATIONS
+========================================= */
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   9. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 760px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .winner-card {
+        grid-template-columns: 1fr;
+    }
+
+    .winner-image-wrap,
+    .winner-image {
+        min-height: 250px;
+        max-height: 300px;
+    }
+
+    .winner-content {
+        padding: 25px;
+    }
+
+    .match-reasons {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .overlay h1 {
+        font-size: 2rem;
+    }
+
+    .overlay h2 {
+        font-size: 2.5rem;
+    }
+
+    .runner-image {
+        width: 95px;
+        height: 85px;
+    }
+}
