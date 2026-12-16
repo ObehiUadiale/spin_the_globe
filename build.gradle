@@ -47,6 +47,8 @@ dependencies {
 	implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect'
 
 	testImplementation 'org.springframework.security:spring-security-test'
+	testImplementation 'com.microsoft.playwright:playwright:1.51.0'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 tasks.named('test') {

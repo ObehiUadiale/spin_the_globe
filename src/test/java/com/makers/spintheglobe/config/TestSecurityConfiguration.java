@@ -14,13 +14,15 @@ import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.user.DefaultOAuth2User;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+import org.springframework.context.annotation.Profile;
 
 import java.util.List;
 import java.util.Map;
 
 
 @TestConfiguration
-public class TestSecurityConfig {
+@Profile("test")
+public class TestSecurityConfiguration {
     public static final String TEST_USER_EMAIL = "test@example.com";
 
     @Bean
