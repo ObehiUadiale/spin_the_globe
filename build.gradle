@@ -46,6 +46,7 @@ dependencies {
 	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
 	implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect'
 
+	testImplementation 'org.springframework.security:spring-security-test'
 }
 
 tasks.named('test') {

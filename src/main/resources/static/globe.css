@@ -15,23 +15,21 @@
     font-weight: 600;
 }
 
-/* Wide screens: pin the globe to the right-hand side */
-@media (min-width: 1300px) {
-    .stg-globe {
-        position: fixed;
-        top: 50%;
-        right: 3rem;
-        transform: translateY(-50%);
-        margin: 0;
-        width: 300px;
-        z-index: 10;
-    }
-
-    .stg-globe-canvas {
-        width: 300px;
-    }
+/* When the globe sits in the form page's right-hand column:
+   centre it in the column and keep it in view while scrolling */
+.page > .stg-globe {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    justify-self: center;
+    width: 100%;
+    margin: 0;
 }
 
+.page > .stg-globe .stg-globe-canvas {
+    width: 100%;
+    max-width: 320px;
+}
 
 /*WE HAVE ADDDED THIS TO THE GLOBE, SAM CHECK*/
 /* Match the vintage travel theme */
