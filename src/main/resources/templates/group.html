@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${group.name} + ' | Spin the Globe'">Group | Spin the Globe</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="page">
+    <a th:href="@{/groups}">← My groups</a>
+    <h1 th:text="${group.name}">Group name</h1>
+
+    <h2>Members</h2>
+    <ul>
+        <li th:each="m : ${members}">
+            <span th:text="${m.user.username}">someone@example.com</span>
+            <strong th:if="${m.role == 'OWNER'}">(owner)</strong>
+        </li>
+    </ul>
+
+    <form th:unless="${isOwner}" th:action="@{/groups/{id}/leave(id=${group.id})}" method="post">
+        <button type="submit">Leave group</button>
+    </form>
+</main>
+</body>
+</html>

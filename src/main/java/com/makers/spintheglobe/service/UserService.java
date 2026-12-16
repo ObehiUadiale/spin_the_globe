@@ -27,4 +27,8 @@ public class UserService {
 
         return userRepository.save(user);
     }
+    public User getCurrentUser(OidcUser oidcUser) {
+        return userRepository.findByZitadelSub(oidcUser.getSubject())
+                .orElseThrow(() -> new IllegalStateException("Logged-in user not found in database"));
+    }
 }
