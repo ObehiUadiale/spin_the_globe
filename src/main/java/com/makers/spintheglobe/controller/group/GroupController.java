@@ -1,12 +1,13 @@
-package com.makers.spintheglobe.controller;
+package com.makers.spintheglobe.controller.group;
 
 import com.makers.spintheglobe.model.User;
 import com.makers.spintheglobe.model.group.GroupAnswerForm;
 import com.makers.spintheglobe.model.group.GroupMember;
 import com.makers.spintheglobe.model.group.TripGroup;
-import com.makers.spintheglobe.service.GroupAnswerService;
 import com.makers.spintheglobe.service.InvitationService;
 import com.makers.spintheglobe.service.UserService;
+import com.makers.spintheglobe.service.GroupAnswerService;
+import com.makers.spintheglobe.service.group.GroupResultsService;
 import com.makers.spintheglobe.service.group.GroupService;
 import java.util.List;
 import java.util.Set;
@@ -60,13 +61,18 @@ public class GroupController {
         List<GroupMember> members = groupService.getActiveMembers(group);
         Set<Long> answeredIds = answerService.getAnsweredUserIds(group);
 
+        long answeredCount = members.stream()
+                .filter(m -> answeredIds.contains(m.getUser().getId()))
+                .count();
+
         model.addAttribute("group", group);
         model.addAttribute("members", members);
         model.addAttribute("isOwner", group.getOwner().getId().equals(user.getId()));
         model.addAttribute("answeredIds", answeredIds);
-        model.addAttribute("answeredCount",
-                members.stream().filter(m -> answeredIds.contains(m.getUser().getId())).count());
+        model.addAttribute("answeredCount", answeredCount);
         model.addAttribute("hasAnswered", answeredIds.contains(user.getId()));
+        model.addAttribute("canShowResults", answeredCount >= GroupResultsService.MIN_ANSWERS);
+        model.addAttribute("minAnswers", GroupResultsService.MIN_ANSWERS);
         model.addAttribute("pendingInvites", invitationService.getPendingForGroup(group));
         return "group";
     }

@@ -385,3 +385,98 @@ body.groups-page {
     color: var(--teal);
     font-weight: 700;
 }
+
+/* ----- Group results ----- */
+
+.groups-page .results-button {
+    margin-top: 14px;
+}
+
+.groups-page .group-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.groups-page .result-card {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.groups-page .result-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 5px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 6px 14px rgba(43, 33, 24, 0.2);
+    transform: rotate(-2deg);
+}
+
+.groups-page .result-rank {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+}
+
+.groups-page .result-body h2 {
+    margin: 4px 0 0;
+}
+
+.groups-page .result-country {
+    margin: 4px 0 10px;
+    font-style: italic;
+    color: #6b5a48;
+}
+
+.groups-page .result-score {
+    margin: 0 0 14px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #a8401c;
+}
+
+.groups-page .top-pick {
+    box-shadow: 0 0 0 3px #e8a93a, 0 12px 25px rgba(43, 33, 24, 0.15);
+}
+
+.groups-page .top-pick .result-image {
+    transform: rotate(2deg);
+}
+
+@media (max-width: 600px) {
+    .groups-page .result-card {
+        grid-template-columns: 1fr;
+    }
+
+    .groups-page .result-image {
+        max-width: 220px;
+    }
+}
+
+.groups-page .result-card + .result-card {
+    margin-top: 28px;
+}
+
+.groups-page .member-scores {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    max-width: 340px;
+}
+
+.groups-page .member-scores li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
