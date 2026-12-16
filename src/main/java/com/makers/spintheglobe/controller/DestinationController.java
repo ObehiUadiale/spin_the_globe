@@ -103,6 +103,16 @@ public class DestinationController {
             );
         }
 
+        // Check if any destinations matched
+        if (recommendations.isEmpty()) {
+
+            ModelAndView modelAndView =
+                    new ModelAndView("NoResults");
+
+            return modelAndView;
+        }
+
+
         // Sort from highest to lowest match
         recommendations.sort(
                 Comparator.comparingInt(
@@ -186,9 +196,10 @@ public class DestinationController {
 
 
         ModelAndView modelAndView =
-                new ModelAndView("holidayResults");
+                new ModelAndView("ResultsPage");
 
         modelAndView.addObject("recommendations", topThree);
+        modelAndView.addObject("topDestination", topDestination);
         modelAndView.addObject("topDestination", topDestination);
         modelAndView.addObject("reasonsForMatches", reasonsForMatches);
         modelAndView.addObject("negatives", negatives);
