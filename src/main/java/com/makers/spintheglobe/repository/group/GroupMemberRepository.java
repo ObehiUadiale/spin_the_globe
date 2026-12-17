@@ -12,4 +12,5 @@ public interface GroupMemberRepository extends CrudRepository<GroupMember, Long>
     List<GroupMember> findByGroupAndLeftAtIsNull(TripGroup group);
     Optional<GroupMember> findByGroupAndUserAndLeftAtIsNull(TripGroup group, User user);
     // LeftAtIsNull just means they are in the group
+    Optional<GroupMember> findByGroupAndUser_IdAndLeftAtIsNull(TripGroup group, Long userId);
 }

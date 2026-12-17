@@ -1,9 +1,11 @@
 package com.makers.spintheglobe.service.group;
 
 import com.makers.spintheglobe.model.group.GroupMember;
+import com.makers.spintheglobe.model.group.GroupOwnershipTransfer;
 import com.makers.spintheglobe.model.group.TripGroup;
 import com.makers.spintheglobe.model.User;
 import com.makers.spintheglobe.repository.group.GroupMemberRepository;
+import com.makers.spintheglobe.repository.group.GroupOwnershipTransferRepository;
 import com.makers.spintheglobe.repository.group.TripGroupRepository;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -16,12 +18,15 @@ import org.springframework.web.server.ResponseStatusException;
 public class GroupService {
     private final TripGroupRepository groupRepository;
     private final GroupMemberRepository memberRepository;
+    private final GroupOwnershipTransferRepository transferRepository;
 
-    public GroupService(TripGroupRepository groupRepository, GroupMemberRepository memberRepository) {
+    public GroupService(TripGroupRepository groupRepository,
+                        GroupMemberRepository memberRepository,
+                        GroupOwnershipTransferRepository transferRepository) {
         this.groupRepository = groupRepository;
         this.memberRepository = memberRepository;
+        this.transferRepository = transferRepository;
     }
-
     @Transactional // means that the group and the owners membership are saved together, or not at all
     public TripGroup createGroup(String name, User owner) {
         TripGroup group = new TripGroup();
@@ -65,5 +70,41 @@ public class GroupService {
         GroupMember membership = memberRepository.findByGroupAndUserAndLeftAtIsNull(group, user).orElseThrow();
         membership.setLeftAt(LocalDateTime.now());
         memberRepository.save(membership);
+    }
+
+    /** Hands the group to another current member. All or nothing: roles, owner and history change together. */
+    @Transactional
+    public TripGroup transferOwnership(Long groupId, User currentOwner, Long newOwnerUserId) {
+        TripGroup group = getGroupForMember(groupId, currentOwner); // 404 if not a member
+
+        if (!group.getOwner().getId().equals(currentOwner.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        if (currentOwner.getId().equals(newOwnerUserId)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You're already the owner");
+        }
+
+        GroupMember newOwnerMembership = memberRepository
+                .findByGroupAndUser_IdAndLeftAtIsNull(group, newOwnerUserId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        GroupMember oldOwnerMembership = memberRepository
+                .findByGroupAndUserAndLeftAtIsNull(group, currentOwner)
+                .orElseThrow();
+
+        oldOwnerMembership.setRole("MEMBER");
+        newOwnerMembership.setRole("OWNER");
+        group.setOwner(newOwnerMembership.getUser());
+
+        memberRepository.save(oldOwnerMembership);
+        memberRepository.save(newOwnerMembership);
+        groupRepository.save(group);
+
+        GroupOwnershipTransfer transfer = new GroupOwnershipTransfer();
+        transfer.setGroup(group);
+        transfer.setFromUser(currentOwner);
+        transfer.setToUser(newOwnerMembership.getUser());
+        transferRepository.save(transfer);
+
+        return group;
     }
 }

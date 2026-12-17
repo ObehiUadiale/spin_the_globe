@@ -268,4 +268,32 @@ class GroupControllerTest {
 
         verify(invitationService, never()).sendInvite(any(), any(), any());
     }
+
+    // ---------- transfer ownership ----------
+
+    @Test
+    void ownerCanTransferOwnership() throws Exception {
+        User owner = new User("sam@example.com", true);
+        owner.setId(1L);
+        User jo = new User("jo@example.com", true);
+        jo.setId(2L);
+        TripGroup trip = new TripGroup();
+        trip.setId(1L);
+        trip.setOwner(jo); // what the service returns after the transfer
+        when(userService.getCurrentUser(any())).thenReturn(owner);
+        when(groupService.transferOwnership(1L, owner, 2L)).thenReturn(trip);
+
+        mockMvc.perform(post("/groups/1/transfer").param("newOwnerId", "2")
+                        .with(oidcLogin()).with(csrf()))
+                .andExpect(redirectedUrl("/groups/1"))
+                .andExpect(flash().attribute("groupMessage", "jo@example.com is now the owner."));
+    }
+
+    @Test
+    void transferWithoutCsrfIsBlocked() throws Exception {
+        mockMvc.perform(post("/groups/1/transfer").param("newOwnerId", "2").with(oidcLogin()))
+                .andExpect(status().isForbidden());
+
+        verify(groupService, never()).transferOwnership(any(), any(), any());
+    }
 }

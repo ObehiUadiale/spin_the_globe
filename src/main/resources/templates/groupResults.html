@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/groups.css}">
 </head>
 <body class="groups-page">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 <main class="page" th:data-results-url="@{/groups/{id}/results.json(id=${group.id})}">
     <header class="intro">
         <p class="eyebrow"><a th:href="@{/groups/{id}(id=${group.id})}">← BACK TO GROUP</a></p>
