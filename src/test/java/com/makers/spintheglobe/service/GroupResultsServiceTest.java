@@ -88,18 +88,20 @@ class GroupResultsServiceTest {
     }
 
     @Test
-    void wrongWeatherScoresZeroForThatPersonButKeepsTheDestination() {
+    void wrongWeatherHalvesThatPersonsScore() {
         when(destinationRepository.findAll()).thenReturn(List.of(lisbon));
         List<GroupResponse> responses = List.of(
                 response(sam, "£500 to £999", "Hot", 4, 4, 4, 3, 5, 3),    // perfect for Lisbon
-                response(jo, "£500 to £999", "Cold", 4, 4, 4, 3, 5, 3));   // wants cold
+                response(jo, "£500 to £999", "Cold", 4, 4, 4, 3, 5, 3));   // same, but wants cold
 
         GroupRecommendation lisbonResult = resultsService.rank(responses).getFirst();
 
         assertThat(lisbonResult.memberScores())
-                .extracting(MemberScore::score).containsExactly(100, 0);
-        // average 50, lowest 0 -> 35
-        assertThat(lisbonResult.groupScore()).isEqualTo(35);
+                .extracting(MemberScore::score).containsExactly(100, 50);
+        assertThat(lisbonResult.memberScores())
+                .extracting(MemberScore::weatherMatches).containsExactly(true, false);
+        // average 75, lowest 50 -> 0.7*75 + 0.3*50 = 67.5 -> 68
+        assertThat(lisbonResult.groupScore()).isEqualTo(68);
     }
 
     @Test
@@ -169,5 +171,43 @@ class GroupResultsServiceTest {
         d.setEstimatedCost(cost);
         d.setTravelHours(hours);
         return d;
+    }
+
+    @Test
+    void singleMemberGetsTheirOwnScore() {
+        when(destinationRepository.findAll()).thenReturn(List.of(lisbon));
+        List<GroupResponse> responses = List.of(
+                response(sam, "£500 to £999", "Any", 4, 4, 4, 3, 5, 3));
+
+        GroupRecommendation result = resultsService.rank(responses).getFirst();
+
+        // average 100, lowest 100 -> 100
+        assertThat(result.groupScore()).isEqualTo(100);
+        assertThat(result.goodMatchCount()).isEqualTo(1);
+    }
+
+    @Test
+    void summaryCountsAnsweredOutOfMembers() {
+        GroupMember samMember = new GroupMember();
+        samMember.setUser(sam);
+        GroupMember joMember = new GroupMember();
+        joMember.setUser(jo);
+        when(groupService.getActiveMembers(summerFun)).thenReturn(List.of(samMember, joMember));
+        when(responseRepository.findByGroup(summerFun))
+                .thenReturn(List.of(response(sam, "£500 to £999", "Any", 4, 3, 3, 3, 3, 3)));
+        when(destinationRepository.findAll()).thenReturn(List.of(lisbon));
+
+        GroupResultsSummary summary = resultsService.summarise(summerFun);
+
+        assertThat(summary.answeredCount()).isEqualTo(1);
+        assertThat(summary.memberCount()).isEqualTo(2);
+        assertThat(summary.results()).hasSize(1);
+    }
+
+    @Test
+    void countsMembersWhoRateIt60OrMore() {
+        GroupRecommendation r = new GroupRecommendation(lisbon, 70,
+                List.of(new MemberScore(sam, 90, true), new MemberScore(jo, 59, true)));
+        assertThat(r.goodMatchCount()).isEqualTo(1);
     }
 }

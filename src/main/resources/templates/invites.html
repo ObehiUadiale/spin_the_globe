@@ -14,7 +14,7 @@
         <p>Trips your friends want you to join.</p>
     </header>
 
-    <section class="form-section">
+    <section class="form-section" data-live="invite-list">
         <h2>Pending invites</h2>
         <p class="hint" th:if="${invites.isEmpty()}">You don't have any invites right now.</p>
 
@@ -36,5 +36,6 @@
         </ul>
     </section>
 </main>
+<script th:src="@{/js/live-page.js}"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ package com.makers.spintheglobe.service;
 import com.makers.spintheglobe.model.Destination;
 import com.makers.spintheglobe.model.MatchExplanation;
 import com.makers.spintheglobe.model.Recommendation;
-import com.makers.spintheglobe.model.TripPreferences;
+import com.makers.spintheglobe.model.Preferences;
 import com.makers.spintheglobe.repository.DestinationRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +21,7 @@ public class DestinationScoringService {
     }
 
     /** Every destination that fits the weather, best match first. */
-    public List<Recommendation> rank(TripPreferences prefs) {
+    public List<Recommendation> rank(Preferences prefs) {
         List<Recommendation> recommendations = new ArrayList<>();
         for (Destination destination : destinationRepository.findAll()) {
             if (!matchesWeather(destination, prefs)) {
@@ -33,12 +33,12 @@ public class DestinationScoringService {
         return recommendations;
     }
 
-    public boolean matchesWeather(Destination destination, TripPreferences prefs) {
+    public boolean matchesWeather(Destination destination, Preferences prefs) {
         return "Any".equals(prefs.weather()) || prefs.weather().equals(destination.getWeather());
     }
 
     /** Match percentage out of 100: activities 60, budget 20, travel 20. */
-    public int score(Destination destination, TripPreferences prefs) {
+    public int score(Destination destination, Preferences prefs) {
         // Activity score out of 60
         int difference =
                 Math.abs(destination.getBeach() - prefs.beach())
@@ -66,7 +66,7 @@ public class DestinationScoringService {
     }
 
     /** The "Why you'll love it" and "Things to consider" lists. */
-    public MatchExplanation explain(Destination destination, TripPreferences prefs) {
+    public MatchExplanation explain(Destination destination, Preferences prefs) {
         List<String> reasons = new ArrayList<>();
         List<String> negatives = new ArrayList<>();
         String name = destination.getName();
@@ -133,5 +133,20 @@ public class DestinationScoringService {
             negatives.add("%s is known for %s, which isn't one of your preferred activities."
                     .formatted(destinationName, activity));
         }
+    }
+    private static final List<String> BUDGETS =
+            List.of("Under £500", "£500 to £999", "£1,000 to £1,999", "£2,000 or more");
+    private static final List<String> WEATHERS = List.of("Any", "Hot", "Cold");
+
+    /** Returns an error message, or null if the answers are OK. */
+    public String validate(Preferences p) {
+        if (p.budget() == null || !BUDGETS.contains(p.budget())) return "Please choose a budget from the list.";
+        if (p.weather() == null || !WEATHERS.contains(p.weather())) return "Please choose a weather option.";
+        if (p.travelHours() < 1 || p.travelHours() > 24) return "Travel time must be between 1 and 24 hours.";
+        if (p.month() < 1 || p.month() > 12) return "Please choose a month.";
+        for (int rating : List.of(p.beach(), p.city(), p.outdoors(), p.culture(), p.wellness())) {
+            if (rating < 1 || rating > 5) return "Each preference must be between 1 and 5.";
+        }
+        return null;
     }
 }

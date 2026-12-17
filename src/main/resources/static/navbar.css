@@ -59,8 +59,15 @@
     color: #1f1f1f;
     box-shadow: 4px 4px 0 #2b7f7c;
 }
+/* Keep the nav bar flush with the top and sides on every page */
+body:has(> .site-nav) {
+    margin-top: 0;
+    padding-top: 0;
+    overflow-x: clip;
+}
 
-.site-nav .nav-button:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 #1f1f1f;
+body > .site-nav {
+    width: 100vw;
+    max-width: none;
+    margin: 0 calc(50% - 50vw);
 }
