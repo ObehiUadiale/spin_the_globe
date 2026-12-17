@@ -615,3 +615,11 @@ body.groups-page {
 .groups-page .member-list li > :nth-child(2) {
     margin-left: auto;
 }
+
+.groups-page .success {
+    transition: opacity 0.6s ease;
+}
+
+.groups-page .success.fade-out {
+    opacity: 0;
+}
