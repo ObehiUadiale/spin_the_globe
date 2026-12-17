@@ -35,6 +35,10 @@
                 <a class="btn btn-solid" th:href="@{/holidayPicker}" href="#">Find my real match</a>
                 <button class="btn btn-outline" type="button" id="spin-button">Just spin it!</button>
             </div>
+            <p class="hero-group-link">
+                Travelling with friends?
+                <a th:href="@{/groups}" href="#">Plan a group trip →</a>
+            </p>
         </div>
 
         <div class="wheel-area">
@@ -81,10 +85,42 @@
         </ol>
     </section>
 
+    <section class="postcards group-mode" aria-labelledby="group-title">
+        <h2 id="group-title">Going together?</h2>
+        <p class="section-lead">
+            Holidays are better with friends, but agreeing on where to go isn't.
+            Start a group and let everyone have their say.
+        </p>
+        <ol class="postcard-list">
+            <li class="postcard postcard-1">
+                <span class="postage" aria-hidden="true">1</span>
+                <span class="postmark" aria-hidden="true">PARIS</span>
+                <h3>Start a group</h3>
+                <p>Make an account, give your trip a name, and you're the group's organiser.</p>
+            </li>
+            <li class="postcard postcard-2">
+                <span class="postage" aria-hidden="true">2</span>
+                <span class="postmark" aria-hidden="true">PARIS</span>
+                <h3>Invite your crew</h3>
+                <p>Invite friends by the email they signed up with. They can accept or decline from their invites page.</p>
+            </li>
+            <li class="postcard postcard-3">
+                <span class="postage" aria-hidden="true">3</span>
+                <span class="postmark" aria-hidden="true">PARIS</span>
+                <h3>Everyone has their say</h3>
+                <p>Each person answers in their own time, and you can see who's done it.
+                    We'll find a place that suits the whole group.</p>
+            </li>
+        </ol>
+    </section>
+
     <section class="send-off">
         <p class="send-off-script">Bon voyage!</p>
         <h2>Your next postcard is waiting to be written.</h2>
-        <a class="btn btn-solid btn-large" th:href="@{/holidayPicker}" href="#">Start planning</a>
+        <div class="send-off-actions">
+            <a class="btn btn-solid btn-large" th:href="@{/holidayPicker}" href="#">Start planning</a>
+            <a class="btn btn-outline btn-large" th:href="@{/groups}" href="#">Plan a group trip</a>
+        </div>
     </section>
 </main>
 

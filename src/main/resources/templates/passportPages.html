@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Destinations | Spin The Globe</title>
+    <link rel="stylesheet" href="/passport.css">
+</head>
+
+<body class="pages-body">
+<header class="passport-header">
+    <h1>My travel passport</h1>
+    <p>A collection of your saved destinations</p>
+    <nav>
+        <a th:href="@{/holidayPicker}">Find a new destination</a>
+    </nav>
+</header>
+
+<!-- Empty passport -->
+
+<div class="empty-passport" th:if="${#lists.isEmpty(entries)}">
+    <h2>Your adventure starts here</h2>
+    <p>You haven't added any destinations to your passport yet.</p>
+    <a class="primary-button" th:href="@{/holidayPicker}">
+        Discover your first destination
+    </a>
+</div>
+
+<!-- Passport spread -->
+
+<main class="passport-spread" th:each="entry : ${entries}">
+    <!-- Left page -->
+    <section class="passport-page left-page">
+        <p class="page-heading"
+           th:text="${'Destination ' + (currentPage + 1)}">
+        </p>
+        <div class="destination-photo">
+            <img th:if="${entry.destination.imageUrl != null}"
+                 th:src="@{${entry.destination.imageUrl}}"
+                 th:alt="${entry.destination.name}">
+        </div>
+        <h2 class="destination-name"
+            th:text="${entry.destination.name}">
+        </h2>
+        <p class="country"
+           th:text="${entry.destination.country}">
+        </p>
+    </section>
+    <!-- Right page -->
+
+    <section class="passport-page right-page">
+        <p class="page-heading">Travel information</p>
+        <div class="match-information">
+            <span class="detail-label">Holiday match</span>
+            <h2 th:text="${entry.matchPercentage + '%'}"></h2>
+            <div class="match-track">
+                <div class="match-fill"
+                     th:style="|width: ${entry.matchPercentage}%|">
+                </div>
+            </div>
+        </div>
+        <div class="travel-detail">
+            <span class="detail-label">Travel month</span>
+            <p th:text="${entry.travelMonth != null
+                    ? entry.travelMonth : 'Not specified'}">
+            </p>
+        </div>
+        <div class="travel-detail">
+            <span class="detail-label">Climate</span>
+            <p th:text="${entry.weather}"></p>
+        </div>
+        <div class="travel-detail">
+            <span class="detail-label">Flight duration</span>
+            <p th:text="${entry.flightDuration}"></p>
+        </div>
+        <div class="destination-description">
+            <span class="detail-label">About this destination</span>
+            <p th:text="${entry.destination.description}"></p>
+        </div>
+        <form th:action="@{/passport/{id}/remove(id=${entry.id})}"
+              method="post">
+            <button class="remove-button" type="submit">
+                Remove destination
+            </button>
+        </form>
+    </section>
+</main>
+
+<!-- Pages -->
+
+<div class="passport-navigation" th:if="${totalPages > 0}">
+    <div>
+        <a class="previous-page"
+           th:if="${hasPrevious}"
+           th:href="@{/passport/pages(page=${currentPage - 1})}">
+            ← Previous
+        </a>
+        <span class="disabled" th:unless="${hasPrevious}">
+                ← Previous
+            </span>
+    </div>
+    <span class="page-counter"
+          th:text="${'Destination ' + (currentPage + 1) + ' of ' + totalPages}"></span>
+    <div>
+        <a class="next-page"
+           th:if="${hasNext}"
+           th:href="@{/passport/pages(page=${currentPage + 1})}">
+            Next →
+        </a>
+        <span class="disabled" th:unless="${hasNext}">
+                Next →
+            </span>
+    </div>
+
+</div>
+
+<!--javascript for the page animations when turning a page-->
+<script>
+    let turning = false;
+    document.addEventListener("click", async e => {
+        const link = e.target.closest(".passport-navigation a");
+        if (!link) return;
+        e.preventDefault();
+        if (turning) return;
+        turning = true;
+        try {
+            const response = await fetch(link.href);
+            const html = await response.text();
+            const nextDocument = new DOMParser()
+                .parseFromString(html, "text/html");
+            const book = document.querySelector(".passport-spread");
+            const nextBook = nextDocument.querySelector(".passport-spread");
+            const forward = link.classList.contains("next-page");
+            const front = forward ? ".right-page" : ".left-page";
+            const back = forward ? ".left-page" : ".right-page";
+            const photo = nextBook.querySelector("img");
+            if (photo) {
+                const image = new Image();
+                image.src = photo.getAttribute("src");
+                await image.decode().catch(() => {});
+            }
+            const sheet = document.createElement("div");
+            sheet.className = "turning-sheet " +
+                (forward ? "forward" : "backward");
+            sheet.append(
+                book.querySelector(front).cloneNode(true),
+                nextBook.querySelector(back).cloneNode(true)
+            );
+            book.querySelector(front).replaceWith(
+                nextBook.querySelector(front).cloneNode(true)
+            );
+            book.appendChild(sheet);
+            await sheet.animate([
+                { transform: "rotateY(0deg)" },
+                { transform: `rotateY(${forward ? -180 : 180}deg)` }
+            ], {
+                duration: 800,
+                easing: "ease-in-out",
+                fill: "forwards"
+            }).finished;
+            book.replaceWith(nextBook);
+            document.querySelector(".passport-navigation").replaceWith(
+                nextDocument.querySelector(".passport-navigation")
+            );
+            history.pushState({}, "", link.href);
+        } catch (error) {
+            window.location.href = link.href;
+        } finally {
+            turning = false;
+        }
+    });
+    window.addEventListener("popstate", () => location.reload());
+</script>
+</body>
+</html>

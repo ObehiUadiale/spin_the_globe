@@ -12,13 +12,14 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            ClientRegistrationRepository clients) throws Exception {
+                                            ClientRegistrationRepository clients,SavingOidcUserService savingOidcUserService) throws Exception {
         var oidcLogout = new OidcClientInitiatedLogoutSuccessHandler(clients);
         oidcLogout.setPostLogoutRedirectUri("{baseUrl}/");
+
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/", "/holidayPicker", "/error", "/favicon.ico",
+                                "/", "/error", "/favicon.ico",
                                 "/*.css", "/css/**", "/js/**", "/images/**"
                         ).permitAll()
                         .anyRequest().authenticated())

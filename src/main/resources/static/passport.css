@@ -1,0 +1,247 @@
+:root {
+    --navy: #11263e;
+    --gold: #d8bd82;
+    --cream: #faf4e7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/*general page styling*/
+body {
+    margin: 0;
+    padding: 30px 20px;
+    background: #e5dfd3;
+    font-family: Georgia, serif;
+    color: var(--navy);
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Passport header */
+
+.passport-header {
+    max-width: 920px;
+    margin: 0 auto 25px;
+    padding: 25px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.passport-header h1 {
+    margin: 0;
+    font-size: 34px;
+    letter-spacing: 3px;
+}
+
+.passport-header p {
+    font-style: italic;
+}
+
+.passport-header a {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    padding: 10px 18px;
+}
+
+.passport-header a:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* Open passport appear on 2 pages */
+
+.passport-spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 920px;
+    margin: 30px auto;
+    border: 9px solid var(--navy);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px #0003;
+    perspective: 1600px;
+}
+
+.passport-page {
+    position: relative;
+    min-width: 0;
+    min-height: 540px;
+    padding: 30px 35px 50px;
+    background: var(--cream);
+}
+
+.left-page {
+    background: linear-gradient(to right, var(--cream) 94%, #d4c6a8);
+}
+
+.right-page {
+    background: linear-gradient(to left, var(--cream) 94%, #d4c6a8);
+}
+
+.page-heading {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #cdbfa5;
+    padding-bottom: 12px;
+    margin: 0 0 25px;
+}
+
+/* Photo of each desitnaiton on the left page */
+
+.destination-photo img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 4px 10px #0002;
+}
+
+.destination-name {
+    font-size: 36px;
+    margin: 25px 0 5px;
+}
+
+.country {
+    font-size: 20px;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Travel information on the right page */
+
+.detail-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #887a65;
+}
+
+.match-information h2 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.match-track {
+    height: 6px;
+    background: #ded3bd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.match-fill {
+    height: 100%;
+    background: var(--navy);
+}
+
+.travel-detail {
+    padding: 15px 0;
+    border-bottom: 1px solid #d4c6a8;
+}
+
+.travel-detail p {
+    font-size: 19px;
+    margin: 5px 0;
+}
+
+.destination-description {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.remove-button {
+    background: none;
+    border: none;
+    color: #943f3f;
+    padding: 0;
+}
+
+.remove-button:hover {
+    text-decoration: underline;
+}
+
+/* Next and previous page */
+
+.passport-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    text-align: center;
+    max-width: 920px;
+    margin: 30px auto;
+}
+
+.passport-navigation a,
+.primary-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 5px;
+}
+
+.passport-navigation a:hover {
+    background: #294763;
+}
+
+.disabled {
+    opacity: 0.4;
+}
+
+/* No destinations have been saved */
+
+.empty-passport {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--cream);
+    border: 9px solid var(--navy);
+    border-radius: 14px;
+    text-align: center;
+}
+
+/* Animation for when move to the next page */
+.turning-sheet {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 10;
+    transform-style: preserve-3d;
+}
+
+.turning-sheet.forward {
+    left: 50%;
+    transform-origin: left center;
+}
+
+.turning-sheet.backward {
+    left: 0;
+    transform-origin: right center;
+}
+
+.turning-sheet .passport-page {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    backface-visibility: hidden;
+}
+
+.turning-sheet .passport-page:last-child {
+    transform: rotateY(180deg);
+}
