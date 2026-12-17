@@ -1,18 +1,17 @@
 :root {
-    --navy: #11263e;
-    --gold: #d8bd82;
-    --cream: #faf4e7;
+    --navy: #203654;
+    --gold: #e8ad40;
+    --cream: #fffbef;
 }
 
 * {
     box-sizing: border-box;
 }
 
-/*general page styling*/
 body {
     margin: 0;
-    padding: 30px 20px;
-    background: #e5dfd3;
+    padding: 35px 20px;
+    background: #f5eddb;
     font-family: Georgia, serif;
     color: var(--navy);
 }
@@ -30,37 +29,45 @@ button {
 
 .passport-header {
     max-width: 920px;
-    margin: 0 auto 25px;
-    padding: 25px;
-    background: var(--navy);
-    color: var(--gold);
-    border-radius: 12px;
-    text-align: center;
+    margin: 0 auto 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #d8c9aa;
+    padding-bottom: 20px;
 }
 
 .passport-header h1 {
+    font-size: 38px;
     margin: 0;
-    font-size: 34px;
-    letter-spacing: 3px;
 }
 
-.passport-header p {
-    font-style: italic;
+.passport-header nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .passport-header a {
-    display: inline-block;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    border-radius: 5px;
-    padding: 10px 18px;
+    background: var(--navy);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
 }
 
 .passport-header a:hover {
-    background: var(--gold);
-    color: var(--navy);
+    background: #345477;
 }
 
+.passport-header a:last-child {
+    background: #bc4522;
+}
+
+.passport-header a:last-child:hover {
+    background: #983719;
+}
 /* Open passport appear on 2 pages */
 
 .passport-spread {
@@ -79,8 +86,8 @@ button {
 .passport-page {
     position: relative;
     min-width: 0;
-    min-height: 540px;
-    padding: 30px 35px 50px;
+    min-height: 510px;
+    padding: 30px 35px;
     background: var(--cream);
 }
 
@@ -150,7 +157,7 @@ button {
 }
 
 .travel-detail {
-    padding: 15px 0;
+    padding: 10px 0;
     border-bottom: 1px solid #d4c6a8;
 }
 
@@ -169,6 +176,8 @@ button {
     border: none;
     color: #943f3f;
     padding: 0;
+    margin-top: 15px;
+    font-size: 14px;
 }
 
 .remove-button:hover {

@@ -32,6 +32,74 @@
         globe.width(canvas.clientWidth).height(canvas.clientWidth);
     });
 
+    // Globe for the passport
+    if (document.querySelector(".passport-globe")) {
+        const destinations = [];
+        document.querySelectorAll(".saved-place[data-lat][data-lng]")
+            .forEach(place => {
+                destinations.push({
+                    name: place.querySelector("strong").textContent,
+                    lat: Number(place.dataset.lat),
+                    lng: Number(place.dataset.lng),
+                    link: place
+                });
+            });
+
+        if (destinations.length === 0) {
+            label.textContent = "Your saved destinations";
+            return;
+        }
+
+        controls.enableZoom = true;
+
+        // Adding gold markers to the globe
+        globe.pointsData(destinations)
+            .pointLat("lat")
+            .pointLng("lng")
+            .pointColor(() => "#ffd166")
+            .pointAltitude(0.04)
+            .pointRadius(0.7)
+            .pointLabel("name")
+            .onPointClick(destination => {
+                destination.link.click();
+            });
+        let currentDestination;
+
+        // Move the globe towards a destination
+        function showDestination(destination) {
+            currentDestination = destination;
+            globe.pointOfView({
+                lat: destination.lat,
+                lng: destination.lng,
+                altitude: 1.6
+            }, reduceMotion ? 0 : 1500);
+
+            label.textContent = destination.name;
+
+            document.querySelectorAll(".saved-place")
+                .forEach(place => {
+                    place.classList.remove("selected");
+                });
+
+            destination.link.classList.add("selected");
+        }
+
+        // Start at the most recently saved destination
+        showDestination(destinations[0]);
+
+        // Move the globe when hovering over a destination
+        destinations.forEach(destination => {
+            destination.link.addEventListener("mouseenter", () => {
+                showDestination(destination);
+            });
+            destination.link.addEventListener("focus", () => {
+                showDestination(destination);
+            });
+        });
+
+        return;
+    }
+
     startIdleSpin();
 
     // When the form is submitted: spin fast, then really submit
