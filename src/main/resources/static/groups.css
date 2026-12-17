@@ -480,3 +480,115 @@ body.groups-page {
     gap: 12px;
     font-size: 14px;
 }
+
+.groups-page .pref-actions {
+    display: grid;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+/* ----- Invite banner ----- */
+
+.groups-page .invite-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 28px;
+    padding: 16px 20px;
+    background: #fffaf0;
+    border: 2px solid #2b2118;
+    border-radius: 6px;
+    box-shadow: 5px 5px 0 #e8a93a;
+    color: #2b2118;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.groups-page .invite-banner:hover,
+.groups-page .invite-banner:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #e8a93a;
+}
+
+.groups-page .invite-banner-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    color: #fffaf0;
+    background: var(--teal);
+    border-radius: 50%;
+}
+
+.groups-page .invite-banner-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.groups-page .invite-banner-text strong {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.groups-page .invite-banner-text small {
+    color: #6b5a48;
+}
+
+.groups-page .invite-banner-arrow {
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+.groups-page .intro .invites-link {
+    margin-top: 14px;
+}
+
+/* ----- Live results ----- */
+
+.groups-page .good-match {
+    margin: -8px 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+}
+
+.groups-page .empty-results {
+    text-align: center;
+    padding: 24px;
+}
+
+.groups-page .live-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--teal);
+}
+
+.groups-page .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .groups-page .live-dot { animation: none; }
+}
+
+.groups-page .weather-note {
+    margin-right: 6px;
+    font-size: 12px;
+    font-style: italic;
+    color: #a8401c;
+}

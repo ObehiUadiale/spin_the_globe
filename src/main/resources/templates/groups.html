@@ -10,12 +10,30 @@
 <main class="page">
     <header class="intro">
         <p class="eyebrow">SPIN THE GLOBE</p>
-        <p><a th:href="@{/invites}">View your invites →</a></p>
         <h1>My groups</h1>
         <p>Plan a trip together. Create a group, invite friends, and find a destination everyone will love.</p>
+        <div data-live="invites-link">
+            <p class="invites-link" th:unless="${pendingInviteCount != null and pendingInviteCount > 0}">
+                <a th:href="@{/invites}">View your invites →</a>
+            </p>
+        </div>
     </header>
 
-    <section class="form-section">
+    <div data-live="invite-banner">
+        <a th:if="${pendingInviteCount != null and pendingInviteCount > 0}"
+           class="invite-banner" th:href="@{/invites}">
+            <span class="invite-banner-icon" aria-hidden="true">✉</span>
+            <span class="invite-banner-text">
+                <strong th:text="${pendingInviteCount == 1} ? 'You have 1 invite waiting' : 'You have ' + ${pendingInviteCount} + ' invites waiting'">
+                    You have 2 invites waiting
+                </strong>
+                <small>Click to accept or decline</small>
+            </span>
+            <span class="invite-banner-arrow" aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <section class="form-section" data-live="group-list">
         <h2>Your groups</h2>
         <p class="hint" th:if="${groups.isEmpty()}">You're not in any groups yet.</p>
         <ul class="group-list" th:unless="${groups.isEmpty()}">
@@ -36,5 +54,6 @@
         </form>
     </section>
 </main>
+<script th:src="@{/js/live-page.js}"></script>
 </body>
 </html>
