@@ -28,22 +28,21 @@
     <section class="form-section">
         <h2>Holiday preferences</h2>
         <p class="hint" th:text="${answeredCount} + ' of ' + ${members.size()} + ' members have answered'">0 of 1 members have answered</p>
-        <form th:action="@{/groups/{id}/answer(id=${group.id})}" method="get">
-            <button type="submit" class="button-secondary"
-                    th:text="${hasAnswered} ? 'Edit your answers' : 'Fill in the form'">Fill in the form</button>
-        </form>
-
-        <p class="error" th:if="${resultsError}" th:text="${resultsError}" role="alert"></p>
-
-        <form th:if="${canShowResults}" th:action="@{/groups/{id}/results(id=${group.id})}" method="get"
-              class="results-button">
-            <button type="submit">Show results ✈</button>
-        </form>
         <p class="hint" th:unless="${canShowResults}"
            th:text="'Results unlock once at least ' + ${minAnswers} + ' members have answered.'">
             Results unlock once at least 2 members have answered.
         </p>
+        <p class="error" th:if="${resultsError}" th:text="${resultsError}" role="alert"></p>
 
+        <div class="pref-actions">
+            <form th:if="${canShowResults}" th:action="@{/groups/{id}/results(id=${group.id})}" method="get">
+                <button type="submit">Show results ✈</button>
+            </form>
+            <form th:action="@{/groups/{id}/answer(id=${group.id})}" method="get">
+                <button type="submit" class="button-secondary"
+                        th:text="${hasAnswered} ? 'Edit your answers' : 'Fill in the form'">Fill in the form</button>
+            </form>
+        </div>
     </section>
 
     <section class="form-section" th:if="${isOwner}">

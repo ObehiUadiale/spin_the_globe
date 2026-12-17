@@ -10,10 +10,24 @@
 <main class="page">
     <header class="intro">
         <p class="eyebrow">SPIN THE GLOBE</p>
-        <p><a th:href="@{/invites}">View your invites →</a></p>
         <h1>My groups</h1>
         <p>Plan a trip together. Create a group, invite friends, and find a destination everyone will love.</p>
+        <p th:unless="${pendingInviteCount != null and pendingInviteCount > 0}" class="invites-link">
+            <a th:href="@{/invites}">View your invites →</a>
+        </p>
     </header>
+
+    <a th:if="${pendingInviteCount != null and pendingInviteCount > 0}"
+       class="invite-banner" th:href="@{/invites}">
+        <span class="invite-banner-icon" aria-hidden="true">✉</span>
+        <span class="invite-banner-text">
+            <strong th:text="${pendingInviteCount == 1} ? 'You have 1 invite waiting' : 'You have ' + ${pendingInviteCount} + ' invites waiting'">
+                You have 2 invites waiting
+            </strong>
+            <small>Click to accept or decline</small>
+        </span>
+        <span class="invite-banner-arrow" aria-hidden="true">→</span>
+    </a>
 
     <section class="form-section">
         <h2>Your groups</h2>
