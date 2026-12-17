@@ -7,16 +7,20 @@
     <link rel="stylesheet" th:href="@{/groups.css}">
 </head>
 <body class="groups-page">
-<main class="page">
+<main class="page" th:data-results-url="@{/groups/{id}/results.json(id=${group.id})}">
     <header class="intro">
         <p class="eyebrow"><a th:href="@{/groups/{id}(id=${group.id})}">← BACK TO GROUP</a></p>
         <h1 th:text="${group.name}">Summer Fun</h1>
-        <p th:text="'Based on answers from ' + ${answeredCount} + ' members'">Based on answers from 3 members</p>
+        <p>Based on <span id="answered-count" th:text="${answeredCount}">2</span>
+            of <span id="member-count" th:text="${memberCount}">3</span> members’ answers</p>
+        <p class="live-note"><span class="live-dot" aria-hidden="true"></span> Updates automatically as your group answers</p>
     </header>
 
-    <p class="hint" th:if="${results.isEmpty()}">No destinations found.</p>
+    <p id="empty-results" class="hint empty-results" th:hidden="${!results.isEmpty()}">
+        Nobody has answered yet. Results will appear here as soon as someone fills in the form.
+    </p>
 
-    <ol class="group-results">
+    <ol id="group-results" class="group-results" aria-live="polite">
         <li th:each="r, stat : ${results}" class="form-section result-card"
             th:classappend="${stat.first} ? 'top-pick'">
 
@@ -27,16 +31,22 @@
                 <h2 th:text="${r.destination().name}">Lisbon</h2>
                 <p class="result-country" th:text="${r.destination().country}">Portugal</p>
                 <p class="result-score" th:text="${r.groupScore()} + '% group match'">82% group match</p>
+                <p class="good-match"
+                   th:text="${r.goodMatchCount()} + ' of ' + ${r.memberScores().size()} + ' rate it 60%+'">2 of 3 rate it 60%+</p>
 
                 <ul class="member-scores">
                     <li th:each="ms : ${r.memberScores()}">
                         <span th:text="${ms.user().username}">sam@example.com</span>
-                        <span class="badge" th:text="${ms.score()} + '%'">90%</span>
+                        <span>
+                            <small class="weather-note" th:unless="${ms.weatherMatches()}">not their weather</small>
+                            <span class="badge" th:text="${ms.score()} + '%'">90%</span>
+                        </span>
                     </li>
                 </ul>
             </div>
         </li>
     </ol>
 </main>
+<script th:src="@{/js/live-results.js}"></script>
 </body>
 </html>

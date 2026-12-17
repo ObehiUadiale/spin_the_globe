@@ -546,3 +546,49 @@ body.groups-page {
 .groups-page .intro .invites-link {
     margin-top: 14px;
 }
+
+/* ----- Live results ----- */
+
+.groups-page .good-match {
+    margin: -8px 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+}
+
+.groups-page .empty-results {
+    text-align: center;
+    padding: 24px;
+}
+
+.groups-page .live-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--teal);
+}
+
+.groups-page .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .groups-page .live-dot { animation: none; }
+}
+
+.groups-page .weather-note {
+    margin-right: 6px;
+    font-size: 12px;
+    font-style: italic;
+    color: #a8401c;
+}

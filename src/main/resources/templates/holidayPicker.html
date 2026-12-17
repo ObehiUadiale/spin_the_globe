@@ -19,6 +19,7 @@
     <div th:replace="~{fragments/globe :: globe}"></div>
 
     <form th:action="@{/holidayPicker}" method="post">
+        <p class="error" th:if="${error}" th:text="${error}" role="alert"></p>
 
         <section class="form-section">
             <h2>When and where</h2>

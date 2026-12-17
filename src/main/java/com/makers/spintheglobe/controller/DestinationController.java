@@ -4,17 +4,17 @@ import com.makers.spintheglobe.model.*;
 import com.makers.spintheglobe.repository.SavesRepository;
 import com.makers.spintheglobe.repository.UserRepository;
 import com.makers.spintheglobe.service.DestinationScoringService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
-import jakarta.servlet.http.HttpSession;
 
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -43,27 +43,17 @@ public class DestinationController {
     public ModelAndView findHoliday(
             @AuthenticationPrincipal OAuth2User principal,
             HttpSession session,
-            @RequestParam String budget,
-            @RequestParam String weather,
-            @RequestParam int travelHours,
-            @RequestParam int month,
-            @RequestParam int beach,
-            @RequestParam int city,
-            @RequestParam int outdoors,
-            @RequestParam int culture,
-            @RequestParam int wellness) {
+            @ModelAttribute Preferences prefs) {
 
         session.removeAttribute("pendingPassportSave");
 
-        String email = principal.getAttribute("email");
-        User currentUser = userRepository.findUserByUsername(email)
-                .orElseGet(() -> userRepository.save(new User(email, true)));
-
-        Long userId = currentUser.getId();
-
-        TripPreferences prefs = new TripPreferences(
-                budget, weather, travelHours, month,
-                beach, city, outdoors, culture, wellness);
+        // invalid answers go back to the form with a message instead of a 500
+        String error = scoringService.validate(prefs);
+        if (error != null) {
+            ModelAndView form = new ModelAndView("holidayPicker");
+            form.addObject("error", error);
+            return form;
+        }
 
         List<Recommendation> recommendations = scoringService.rank(prefs);
 
@@ -91,6 +81,18 @@ public class DestinationController {
         modelAndView.addObject("reasonsForMatches", explanation.reasons());
         modelAndView.addObject("negatives", explanation.negatives());
 
+        // logged-out users still get results, just nothing to save
+        if (principal == null) {
+            modelAndView.addObject("savedDestinationIds", List.of());
+            return modelAndView;
+        }
+
+        String email = principal.getAttribute("email");
+        User currentUser = userRepository.findUserByUsername(email)
+                .orElseGet(() -> userRepository.save(new User(email, true)));
+
+        Long userId = currentUser.getId();
+
         // CODE FOR ADDING A SAVE TO THE SESSION //
 
         Map<Long, Saves> pendingSaves = new HashMap<>();
@@ -105,11 +107,11 @@ public class DestinationController {
             save.setUserId(userId);
             save.setDestination(selectedDestination);
             save.setMatchPercentage(recommendation.getMatchPercentage());
-            save.setTravelMonth(java.time.Month.of(month).name());
+            save.setTravelMonth(java.time.Month.of(prefs.month()).name());
             save.setWeather(selectedDestination.getWeather());
             save.setFlightDuration(selectedDestination.getTravelHours() + " hours");
             save.setPreferences("beach=%d, city=%d, outdoors=%d, culture=%d, wellness=%d"
-                    .formatted(beach, city, outdoors, culture, wellness));
+                    .formatted(prefs.beach(), prefs.city(), prefs.outdoors(), prefs.culture(), prefs.wellness()));
 
             pendingSaves.put(selectedDestination.getId(), save);
         }
@@ -130,7 +132,3 @@ public class DestinationController {
         return modelAndView;
     }
 }
-
-
-
-

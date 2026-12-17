@@ -3,7 +3,7 @@ package com.makers.spintheglobe.service;
 import com.makers.spintheglobe.model.Destination;
 import com.makers.spintheglobe.model.MatchExplanation;
 import com.makers.spintheglobe.model.Recommendation;
-import com.makers.spintheglobe.model.TripPreferences;
+import com.makers.spintheglobe.model.Preferences;
 import com.makers.spintheglobe.repository.DestinationRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,16 +28,16 @@ class DestinationScoringServiceTest {
     // Cold, beach 1, city 3, outdoors 5, culture 3, wellness 4, £1,500, 4 hours
     private final Destination reykjavik = destination("Reykjavik", "Cold", 1, 3, 5, 3, 4, 1500, 4);
 
-    private TripPreferences prefs(String budget, String weather, int hours,
-                                  int beach, int city, int outdoors, int culture, int wellness) {
-        return new TripPreferences(budget, weather, hours, 6, beach, city, outdoors, culture, wellness);
+    private Preferences prefs(String budget, String weather, int hours,
+                              int beach, int city, int outdoors, int culture, int wellness) {
+        return new Preferences(budget, weather, hours, 6, beach, city, outdoors, culture, wellness);
     }
 
     // ---------- score ----------
 
     @Test
     void perfectMatchScores100() {
-        TripPreferences p = prefs("£500 to £999", "Any", 4, 4, 4, 3, 5, 3);
+        Preferences p = prefs("£500 to £999", "Any", 4, 4, 4, 3, 5, 3);
         assertThat(scoringService.score(lisbon, p)).isEqualTo(100);
     }
 
@@ -46,7 +46,7 @@ class DestinationScoringServiceTest {
         // activities: beach off by 3 -> (20-3)/20*60 = 51
         // budget: £800 is one band above "Under £500" -> 10
         // travel: 2 hours over -> 20 - 10 = 10
-        TripPreferences p = prefs("Under £500", "Any", 1, 1, 4, 3, 5, 3);
+        Preferences p = prefs("Under £500", "Any", 1, 1, 4, 3, 5, 3);
         assertThat(scoringService.score(lisbon, p)).isEqualTo(71);
     }
 
@@ -55,13 +55,13 @@ class DestinationScoringServiceTest {
         // Reykjavik £1,500 is two bands above "Under £500" -> 0
         // 4 hours vs 1 allowed -> 3 over -> 20 - 15 = 5
         // activities identical -> 60
-        TripPreferences p = prefs("Under £500", "Any", 1, 1, 3, 5, 3, 4);
+        Preferences p = prefs("Under £500", "Any", 1, 1, 3, 5, 3, 4);
         assertThat(scoringService.score(reykjavik, p)).isEqualTo(65);
     }
 
     @Test
     void unknownBudgetThrows() {
-        TripPreferences p = prefs("Loads", "Any", 4, 3, 3, 3, 3, 3);
+        Preferences p = prefs("Loads", "Any", 4, 3, 3, 3, 3, 3);
         assertThatThrownBy(() -> scoringService.score(lisbon, p))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -71,7 +71,7 @@ class DestinationScoringServiceTest {
     @Test
     void ranksBestMatchFirst() {
         when(destinationRepository.findAll()).thenReturn(List.of(reykjavik, lisbon));
-        TripPreferences p = prefs("£500 to £999", "Any", 4, 4, 4, 3, 5, 3);
+        Preferences p = prefs("£500 to £999", "Any", 4, 4, 4, 3, 5, 3);
 
         List<Recommendation> ranked = scoringService.rank(p);
 
@@ -83,7 +83,7 @@ class DestinationScoringServiceTest {
     @Test
     void filtersOutTheWrongWeather() {
         when(destinationRepository.findAll()).thenReturn(List.of(reykjavik, lisbon));
-        TripPreferences p = prefs("£2,000 or more", "Cold", 10, 3, 3, 3, 3, 3);
+        Preferences p = prefs("£2,000 or more", "Cold", 10, 3, 3, 3, 3, 3);
 
         assertThat(scoringService.rank(p)).extracting(r -> r.getDestination().getName())
                 .containsExactly("Reykjavik");
@@ -92,7 +92,7 @@ class DestinationScoringServiceTest {
     @Test
     void emptyWhenNothingFits() {
         when(destinationRepository.findAll()).thenReturn(List.of(lisbon));
-        TripPreferences p = prefs("£2,000 or more", "Cold", 10, 3, 3, 3, 3, 3);
+        Preferences p = prefs("£2,000 or more", "Cold", 10, 3, 3, 3, 3, 3);
 
         assertThat(scoringService.rank(p)).isEmpty();
     }
@@ -101,7 +101,7 @@ class DestinationScoringServiceTest {
 
     @Test
     void explainsAGoodMatch() {
-        TripPreferences p = prefs("£500 to £999", "Any", 4, 4, 4, 3, 5, 3);
+        Preferences p = prefs("£500 to £999", "Any", 4, 4, 4, 3, 5, 3);
 
         MatchExplanation e = scoringService.explain(lisbon, p);
 
@@ -119,7 +119,7 @@ class DestinationScoringServiceTest {
     void explainsTheDownsides() {
         // over budget by one band, 2 hours too far, loves beaches (Reykjavik beach = 1),
         // dislikes outdoors (Reykjavik outdoors = 5)
-        TripPreferences p = prefs("£500 to £999", "Any", 2, 5, 3, 1, 3, 3);
+        Preferences p = prefs("£500 to £999", "Any", 2, 5, 3, 1, 3, 3);
 
         MatchExplanation e = scoringService.explain(reykjavik, p);
 
@@ -147,5 +147,22 @@ class DestinationScoringServiceTest {
         d.setEstimatedCost(cost);
         d.setTravelHours(hours);
         return d;
+    }
+
+    @Test
+    void validAnswersPassValidation() {
+        assertThat(scoringService.validate(prefs("£500 to £999", "Any", 4, 3, 3, 3, 3, 3))).isNull();
+    }
+
+    @Test
+    void unknownBudgetIsAnErrorNotACrash() {
+        assertThat(scoringService.validate(prefs("Loads", "Any", 4, 3, 3, 3, 3, 3)))
+                .isEqualTo("Please choose a budget from the list.");
+    }
+
+    @Test
+    void outOfRangeTravelTimeIsAnError() {
+        assertThat(scoringService.validate(prefs("£500 to £999", "Any", 30, 3, 3, 3, 3, 3)))
+                .isEqualTo("Travel time must be between 1 and 24 hours.");
     }
 }

@@ -1,6 +1,6 @@
 package com.makers.spintheglobe.model;
 
-public record TripPreferences(
+public record Preferences(
         String budget,
         String weather,
         int travelHours,

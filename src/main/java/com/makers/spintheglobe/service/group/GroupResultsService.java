@@ -1,11 +1,8 @@
 package com.makers.spintheglobe.service.group;
 
 import com.makers.spintheglobe.model.Destination;
-import com.makers.spintheglobe.model.TripPreferences;
-import com.makers.spintheglobe.model.group.GroupRecommendation;
-import com.makers.spintheglobe.model.group.GroupResponse;
-import com.makers.spintheglobe.model.group.MemberScore;
-import com.makers.spintheglobe.model.group.TripGroup;
+import com.makers.spintheglobe.model.Preferences;
+import com.makers.spintheglobe.model.group.*;
 import com.makers.spintheglobe.repository.DestinationRepository;
 import com.makers.spintheglobe.repository.group.GroupResponseRepository;
 import com.makers.spintheglobe.service.DestinationScoringService;
@@ -20,8 +17,12 @@ import java.util.stream.Collectors;
 @Service
 public class GroupResultsService {
 
-    public static final int MIN_ANSWERS = 2;
+    public static final int MIN_ANSWERS = 1;
     public static final int TOP_N = 5;
+    /** Share of the group score from the average; the rest comes from the lowest score. */
+    public static final double AVERAGE_WEIGHT = 0.7;
+    /** Wrong weather multiplies that person's score by this (0.5 = halved). */
+    public static final double WRONG_WEATHER_MULTIPLIER = 0.5;
 
     private final GroupResponseRepository responseRepository;
     private final DestinationRepository destinationRepository;
@@ -38,9 +39,20 @@ public class GroupResultsService {
         this.groupService = groupService;
     }
 
+    /** Everything the results page and the JSON endpoint need, worked out fresh. */
+    public GroupResultsSummary summarise(TripGroup group) {
+        List<GroupMember> members = groupService.getActiveMembers(group);
+        List<GroupResponse> responses = activeResponses(group, members);
+        return new GroupResultsSummary(responses.size(), members.size(), rank(responses));
+    }
+
     /** Answers from people who are still in the group (ignores anyone who left). */
     public List<GroupResponse> activeResponses(TripGroup group) {
-        Set<Long> activeUserIds = groupService.getActiveMembers(group).stream()
+        return activeResponses(group, groupService.getActiveMembers(group));
+    }
+
+    private List<GroupResponse> activeResponses(TripGroup group, List<GroupMember> members) {
+        Set<Long> activeUserIds = members.stream()
                 .map(member -> member.getUser().getId())
                 .collect(Collectors.toSet());
         return responseRepository.findByGroup(group).stream()
@@ -57,14 +69,17 @@ public class GroupResultsService {
 
         for (Destination destination : destinationRepository.findAll()) {
             List<MemberScore> memberScores = new ArrayList<>();
+
             for (GroupResponse response : responses) {
-                TripPreferences prefs = toPreferences(response);
-                // Wrong weather counts as 0 for that person instead of removing the destination
-                int score = scoringService.matchesWeather(destination, prefs)
-                        ? scoringService.score(destination, prefs)
-                        : 0;
-                memberScores.add(new MemberScore(response.getUser(), score));
+                Preferences prefs = toPreferences(response);
+                boolean weatherMatches = scoringService.matchesWeather(destination, prefs);
+                int rawScore = scoringService.score(destination, prefs);
+                int score = weatherMatches
+                        ? rawScore
+                        : (int) Math.round(rawScore * WRONG_WEATHER_MULTIPLIER);
+                memberScores.add(new MemberScore(response.getUser(), score, weatherMatches));
             }
+
             List<Integer> scores = memberScores.stream().map(MemberScore::score).toList();
             results.add(new GroupRecommendation(destination, combine(scores), memberScores));
         }
@@ -73,15 +88,15 @@ public class GroupResultsService {
         return results.stream().limit(TOP_N).toList();
     }
 
-    /** 70% group average + 30% the least happy person's score. */
+    /** AVERAGE_WEIGHT of the group average + the rest from the least happy person's score. */
     public static int combine(List<Integer> scores) {
         double average = scores.stream().mapToInt(Integer::intValue).average().orElse(0);
         int lowest = scores.stream().mapToInt(Integer::intValue).min().orElse(0);
-        return (int) Math.round(0.7 * average + 0.3 * lowest);
+        return (int) Math.round(AVERAGE_WEIGHT * average + (1 - AVERAGE_WEIGHT) * lowest);
     }
 
-    private TripPreferences toPreferences(GroupResponse r) {
-        return new TripPreferences(
+    private Preferences toPreferences(GroupResponse r) {
+        return new Preferences(
                 r.getBudget(), r.getWeather(), r.getTravelHours(), r.getTravelMonth(),
                 r.getBeach(), r.getCity(), r.getOutdoors(), r.getCulture(), r.getWellness());
     }

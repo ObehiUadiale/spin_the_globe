@@ -11,10 +11,11 @@
     <header class="intro">
         <p class="eyebrow"><a th:href="@{/groups}">← MY GROUPS</a></p>
         <h1 th:text="${group.name}">Group name</h1>
-        <p th:text="${members.size()} + (${members.size()} == 1 ? ' member' : ' members')">1 member</p>
+        <p data-live="member-count"
+           th:text="${members.size()} + (${members.size()} == 1 ? ' member' : ' members')">1 member</p>
     </header>
 
-    <section class="form-section">
+    <section class="form-section" data-live="members">
         <h2>Members</h2>
         <ul class="member-list">
             <li th:each="m : ${members}">
@@ -25,14 +26,10 @@
         </ul>
     </section>
 
-    <section class="form-section">
+    <section class="form-section" data-live="preferences">
         <h2>Holiday preferences</h2>
         <p class="hint" th:text="${answeredCount} + ' of ' + ${members.size()} + ' members have answered'">0 of 1 members have answered</p>
-        <p class="hint" th:unless="${canShowResults}"
-           th:text="'Results unlock once at least ' + ${minAnswers} + ' members have answered.'">
-            Results unlock once at least 2 members have answered.
-        </p>
-        <p class="error" th:if="${resultsError}" th:text="${resultsError}" role="alert"></p>
+        <p class="hint" th:unless="${canShowResults}">Results appear as soon as someone has answered.</p>
 
         <div class="pref-actions">
             <form th:if="${canShowResults}" th:action="@{/groups/{id}/results(id=${group.id})}" method="get">
@@ -58,14 +55,17 @@
             <button type="submit">Send invite</button>
         </form>
 
-        <div th:unless="${pendingInvites.isEmpty()}">
-            <h3>Waiting for a reply</h3>
-            <ul class="member-list">
-                <li th:each="inv : ${pendingInvites}">
-                    <span th:text="${inv.invitee.username}">friend@example.com</span>
-                    <span class="badge">Pending</span>
-                </li>
-            </ul>
+        <!-- always present, so the list can appear/disappear live -->
+        <div data-live="pending-invites">
+            <div th:unless="${pendingInvites.isEmpty()}">
+                <h3>Waiting for a reply</h3>
+                <ul class="member-list">
+                    <li th:each="inv : ${pendingInvites}">
+                        <span th:text="${inv.invitee.username}">friend@example.com</span>
+                        <span class="badge">Pending</span>
+                    </li>
+                </ul>
+            </div>
         </div>
     </section>
 
@@ -77,5 +77,6 @@
         </form>
     </section>
 </main>
+<script th:src="@{/js/live-page.js}"></script>
 </body>
 </html>
