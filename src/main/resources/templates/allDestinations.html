@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/destinations.css}">
+
+</head>
+<header class="board-header">
+    <h1>Destinations</h1>
+    <nav>
+        <a class="nav-button" th:href="@{/passport}">My passport</a>
+        <a class="nav-button rust" th:href="@{/holidayPicker}">Find a new holiday</a>
+    </nav>
+</header>
+<p class="board-intro">Discover all our destinations!</p>
+<body>
+
+<form class="board-filter" th:action="@{/all}" method="get">
+    <label for="maxHours">Flight time</label>
+    <select id="maxHours" name="maxHours">
+        <option value="">Any</option>
+        <option value="3" th:selected="${selectedHours == 3}">Up to 3 hours</option>
+        <option value="6" th:selected="${selectedHours == 6}">Up to 6 hours</option>
+        <option value="9" th:selected="${selectedHours == 9}">Up to 9 hours</option>
+        <option value="12" th:selected="${selectedHours == 12}">Up to 12 hours</option>
+    </select>
+    <label for="weather">Weather</label>
+    <select id="weather" name="weather">
+        <option value="">Any</option>
+        <option value="Hot" th:selected="${selectedWeather == 'Hot'}">Hot</option>
+        <option value="Cold" th:selected="${selectedWeather == 'Cold'}">Cold</option>
+    </select>
+    <button type="submit">Filter</button>
+    <a th:href="@{/all}">Reset</a>
+</form>
+
+<div class="departures-board">
+    <div class="board-top">
+        <span>From London</span>
+        <time id="board-clock"></time>
+    </div>
+
+
+<table class="destination-board">
+
+    <thead>
+    <tr>
+        <th>Destination</th>
+        <th>Flight time</th>
+        <th>Weather</th>
+        <th>Discover</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="destination, row : ${filteredDestinations}"
+        th:style="|animation-delay: ${row.index * 70}ms|">
+        <td class="destination-row" th:text="${destination.name}"></td>
+        <td class="destination-row" th:text="|${destination.travelHours} hours|"></td>
+        <td class="destination-row" th:text="${destination.weather}"></td>
+        <td class="destination-row">
+            <a th:href="@{/location/{name}(name=${destination.name})}"
+               th:attr="aria-label=|View ${destination.name}|">&rarr;</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>
+<script>
+    function updateClock() {
+        document.getElementById('board-clock').textContent =
+            new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
