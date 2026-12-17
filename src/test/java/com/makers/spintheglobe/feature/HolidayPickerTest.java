@@ -71,7 +71,7 @@ public class HolidayPickerTest {
         page.locator("[name='travelHours']").fill("3");
         page.locator("[name='month']").selectOption("7");
 
-        page.locator("button[type='submit']").click();
+        page.locator("button:has-text('Find my holiday')").click();
 
         assertThat(page.locator("h1")).hasText("Your Perfect Match");
         assertThat(page.locator(".match-score")).containsText("% Match");
@@ -94,7 +94,7 @@ public class HolidayPickerTest {
         page.locator("[name='culture']").fill("4");
         page.locator("[name='wellness']").fill("3");
 
-        page.locator("button[type='submit']").click();
+        page.locator("main button[type='submit']").click();
 
         assertThat(page.locator(".winner-content h2")).hasText("Lisbon");
         assertThat(page.locator(".match-score")).hasText("100% Match");
@@ -110,7 +110,7 @@ public class HolidayPickerTest {
         page.locator("[name='travelHours']").fill("3");
         page.locator("[name='month']").selectOption("7");
 
-        page.locator("button[type='submit']").click();
+        page.locator("main button[type='submit']").click();
 
         assertThat(page.locator("h1")).hasText("Find your holiday");
 
@@ -130,7 +130,7 @@ public class HolidayPickerTest {
 
         page.locator("[name='travelHours']").fill("25");
 
-        page.locator("button[type='submit']").click();
+        page.locator("main button[type='submit']").click();
 
         assertThat(page.locator("h1")).hasText("Find your holiday");
 
@@ -139,7 +139,7 @@ public class HolidayPickerTest {
 
         page.locator("[name='travelHours']").fill("0");
 
-        page.locator("button[type='submit']").click();
+        page.locator("main button[type='submit']").click();
 
         assertThat(page.locator("[name='travelHours']:invalid"))
                 .isVisible();
