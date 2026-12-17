@@ -13,6 +13,7 @@
         <h1 th:text="${group.name}">Group name</h1>
         <p data-live="member-count"
            th:text="${members.size()} + (${members.size()} == 1 ? ' member' : ' members')">1 member</p>
+        <p class="success" th:if="${groupMessage}" th:text="${groupMessage}" role="status"></p>
     </header>
 
     <section class="form-section" data-live="members">
@@ -22,6 +23,14 @@
                 <span th:text="${m.user.username}">someone@example.com</span>
                 <span class="badge" th:if="${m.role == 'OWNER'}">Owner</span>
                 <span class="badge" th:if="${answeredIds.contains(m.user.id)}">Answered ✓</span>
+                <form th:if="${isOwner and m.role != 'OWNER'}"
+                      th:action="@{/groups/{id}/transfer(id=${group.id})}" method="post"
+                      class="member-action"
+                      th:data-confirm="'Make ' + ${m.user.username} + ' the owner? You will become a regular member.'"
+                      onsubmit="return confirm(this.dataset.confirm);">
+                    <input type="hidden" name="newOwnerId" th:value="${m.user.id}">
+                    <button type="submit">Make owner</button>
+                </form>
             </li>
         </ul>
     </section>

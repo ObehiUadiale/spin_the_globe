@@ -387,11 +387,6 @@ body.groups-page {
 }
 
 /* ----- Group results ----- */
-
-.groups-page .results-button {
-    margin-top: 14px;
-}
-
 .groups-page .group-results {
     list-style: none;
     margin: 0;
@@ -591,4 +586,32 @@ body.groups-page {
     font-size: 12px;
     font-style: italic;
     color: #a8401c;
+}
+
+.groups-page .member-action {
+    margin-left: 8px;
+}
+
+.groups-page .member-action button {
+    width: auto;
+    padding: 4px 12px;
+    font-size: 12px;
+    box-shadow: 2px 2px 0 #33291e;
+}
+
+.groups-page .intro .success {
+    display: inline-block;
+    margin-top: 14px;
+}
+
+/* ----- Member row layout: name on the left, badges + actions on the right ----- */
+
+.groups-page .member-list li .badge,
+.groups-page .member-list li .member-action {
+    margin-left: 8px;
+}
+
+/* whatever comes straight after the name gets pushed to the right */
+.groups-page .member-list li > :nth-child(2) {
+    margin-left: auto;
 }

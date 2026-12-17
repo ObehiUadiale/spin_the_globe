@@ -125,4 +125,14 @@ public class GroupController {
         }
         return "redirect:/groups/" + id;
     }
+
+    @PostMapping("/groups/{id}/transfer")
+    public String transferOwnership(@PathVariable Long id, @RequestParam Long newOwnerId,
+                                    @AuthenticationPrincipal OidcUser oidcUser,
+                                    RedirectAttributes redirectAttributes) {
+        TripGroup group = groupService.transferOwnership(id, userService.getCurrentUser(oidcUser), newOwnerId);
+        redirectAttributes.addFlashAttribute("groupMessage",
+                group.getOwner().getUsername() + " is now the owner.");
+        return "redirect:/groups/" + id;
+    }
 }
