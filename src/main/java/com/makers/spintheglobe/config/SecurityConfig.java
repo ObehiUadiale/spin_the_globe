@@ -2,21 +2,23 @@ package com.makers.spintheglobe.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.oauth2.client.oidc.web.logout.OidcClientInitiatedLogoutSuccessHandler;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.context.annotation.Profile;
+@org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 
-@EnableWebSecurity
 @Configuration
 @Profile("!test")
 public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            ClientRegistrationRepository clients,
-                                            SavingOidcUserService savingOidcUserService) throws Exception {
+                                            ClientRegistrationRepository clients,SavingOidcUserService savingOidcUserService) throws Exception {
+        var oidcLogout = new OidcClientInitiatedLogoutSuccessHandler(clients);
+        oidcLogout.setPostLogoutRedirectUri("{baseUrl}/");
+
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
@@ -29,7 +31,9 @@ public class SecurityConfig {
                                 .authorizationRequestResolver(new SignupAwareResolver(clients)))
                         .userInfoEndpoint(userInfo -> userInfo
                                 .oidcUserService(savingOidcUserService))
-                        .failureUrl("/?loginError"));
+                        .failureUrl("/?loginError"))
+                .logout(logout -> logout
+                        .logoutSuccessHandler(oidcLogout));
 
         return http.build();
     }

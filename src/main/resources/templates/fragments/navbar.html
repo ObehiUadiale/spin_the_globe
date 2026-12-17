@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+</head>
+<body>
+
+<nav th:fragment="navbar" class="site-nav">
+    <link rel="stylesheet" th:href="@{/navbar.css}">
+
+    <div class="nav-links">
+        <a class="nav-link" th:href="@{/}">Home</a>
+        <a class="nav-link" th:href="@{/holidayPicker}">Holiday picker</a>
+        <a class="nav-link" th:if="${pendingInviteCount != null}" th:href="@{/invites}"
+           th:text="${pendingInviteCount > 0} ? 'Invites (' + ${pendingInviteCount} + ')' : 'Invites'">Invites</a>
+    </div>
+
+    <div class="nav-account" sec:authorize="!isAuthenticated()">
+        <a class="nav-link" th:href="@{/oauth2/authorization/zitadel}">Log in</a>
+        <a class="nav-button" th:href="@{/oauth2/authorization/zitadel(signup=true)}">Sign up</a>
+    </div>
+
+    <form class="nav-account" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <button class="nav-button nav-button-light" type="submit">Log out</button>
+    </form>
+</nav>
+
+</body>
+</html>

@@ -1,6 +1,5 @@
-package com.makers.spintheglobe.controller;
+package com.makers.spintheglobe.controller.passport;
 
-import com.makers.spintheglobe.model.Destination;
 import com.makers.spintheglobe.model.Saves;
 import com.makers.spintheglobe.model.User;
 import com.makers.spintheglobe.repository.DestinationRepository;
@@ -9,7 +8,6 @@ import com.makers.spintheglobe.repository.UserRepository;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,7 +37,8 @@ public class SavesController {
     @GetMapping({"/passport", "/passport/pages"})
     public ModelAndView pages(
             @AuthenticationPrincipal OAuth2User principal,
-            @RequestParam(defaultValue = "0") int page) {
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(required = false) Long destinationId) {
         ModelAndView modelAndView = new ModelAndView("passportPages");
 
         // retrieving all of the users saved desitnations
@@ -49,6 +48,17 @@ public class SavesController {
 
         // calculating the page size
         int pageSize = 1;
+        // finding the passport page for a selected destination
+        if (destinationId != null) {
+            List<Long> destinationIds = entries.stream()
+                    .map(save -> save.getDestination().getId())
+                    .toList();
+            int position = destinationIds.indexOf(destinationId);
+            if (position == -1) {
+                return new ModelAndView("redirect:/passport/globe");
+            }
+            page = position / pageSize;
+        }
         int totalPages = (int) Math.ceil((double) entries.size() / pageSize);
         page = Math.max(0, Math.min(page, totalPages - 1));
         int start = page * pageSize;
@@ -112,7 +122,6 @@ public class SavesController {
                 .ifPresent(savesRepository::delete);
         return "redirect:/passport/pages";
     }
-
 
         private User currentUser(OAuth2User principal) {
         String email = principal.getAttribute("email");
