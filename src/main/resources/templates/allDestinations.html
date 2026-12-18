@@ -61,7 +61,7 @@
         <td class="destination-row" th:text="|${destination.travelHours} hours|"></td>
         <td class="destination-row" th:text="${destination.weather}"></td>
         <td class="destination-row">
-            <a th:href="@{/location/{name}(name=${destination.name})}"
+            <a th:href="@{/locations/{location}(location=${#strings.replace(destination.name, ' ', '')})}"
                th:attr="aria-label=|View ${destination.name}|">&rarr;</a>
         </td>
     </tr>
